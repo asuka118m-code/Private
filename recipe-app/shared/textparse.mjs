@@ -112,6 +112,8 @@ const ING_HEAD = /^(材料|用意するもの|ingredients?)(?![をがはにで])
 const SUB_HEAD = new RegExp(`^(調味料|合わせ調味料|タレ|たれ|ソース|下味|衣|ドレッシング|トッピング|仕上げ|飾り|具材|生地)${CLOSE}$`);
 // 見出しだけの行（「作り方」「作り方（2人分）」「How to make」「作り方はこちら👇」）。「STEP1 〜」のような手順の行は含めない
 const STEP_HEAD = /^(作り方|つくり方|作りかた|手順|how\s*to(\s*make)?|steps?|directions|instructions|recipe|レシピ(?!名))(\s*[（(][^）)]*[）)])?(\s*[0-9０-９]+\s*(?:人分|人前|個分|皿分|台分|枚分))?(\s*(?:は|も)?\s*(?:こちら|です|以下|下記|↓+)(です)?|♪)?[\s】\]）)>＞》〉≫:：\-－!！。.…↓]*$/i;
+// 「照り焼きウィンナーの作り方」のような、名前付きの作り方の見出し
+const NAMED_STEP_HEAD = /^[^。、！!？?]{1,25}の(作り方|つくり方|作りかた|レシピ)[\s】\]）)>＞》〉≫:：\-－!！。.…♪↓]*$/;
 const MEMO_HEAD = /^(ポイント|point|コツ|memo|メモ|保存方法|保存期間|保存について|アレンジ|注意|tips?|補足)(\s*[（(][^）)]*[）)])?[\s】\]）)>＞》〉≫:：\-－!！。.…]*$/i;
 const STEP_NUM = /^\s*(?:step\s*[0-9０-９]+\s*[.．:：)）]?|[0-9０-９]{1,2}\s*[.．、)）:：]|[0-9０-９]{1,2}\s+(?=[^\s0-9０-９\/／.個本枚gml])|[①-⑳❶-❿➀-➉])/i;
 const PROMO = /(保存して|保存してね|保存お願い|保存推奨|いいね|フォロー|プロフ|@[\w.]+|#PR|ＰＲ|(^|\s)PR(\s|$)|コメント(して|ください|待って|お待ち)|詳しくは|ストーリーズ?|楽天ROOM|ハイライト|リンクから|DMで|コラボ|投稿しています)/i;
@@ -126,7 +128,7 @@ function isIngHead(deco) {
   if (!m) return false;
   const rest = deco.slice(m[0].length);
   // 「【材料】…」「材料：…」のように区切りがあればその後ろは材料。区切りが無ければ人数などだけの行
-  return /^\s*[】\]）)>＞》〉≫:：]/.test(rest) || /^\s*[（(][^）)]{0,25}[）)]\s*[:：]/.test(rest) || ING_HEAD_REST.test(rest);
+  return !rest.trim() || isDecoLine(rest) || /^\s*[】\]）)>＞》〉≫:：]/.test(rest) || /^\s*[（(][^）)]{0,25}[）)]\s*[:：]/.test(rest) || ING_HEAD_REST.test(rest);
 }
 
 /** 数字の付け方をそろえる：「1️⃣」「(1)」「手順1」→「1. 」 */
@@ -150,6 +152,7 @@ function ingredientLike(line) {
   if (!ing || !ing.amount || !QTY.test(ing.amount)) return false;
   // 「材料3つで簡単！」のような文章は材料ではない
   if (isTagline(s) || ing.amount.length > 15 || /[！!？?。／＼]/.test(ing.amount) || /[0-9０-９]\S*で\S/.test(ing.amount)) return false;
+  if (/[ぁ-ん]{3,}/.test(ing.amount.replace(/お好みで|ひとつまみ|ひとかけ|ひとかけら|ひとつ|ふたつ|みっつ|ちょっと|たっぷり|少々|適量/g, ""))) return false;
   // 「コンソメ水（水600mlに顆粒コンソメ小さじ1）」のようなカッコの説明は、名前の長さに数えない
   const core = ing.name.replace(/[（(][^）)]*[）)]/g, "").trim();
   return core.length >= 1 && core.length <= 20 && !/[をでてにがは]$/.test(core);
@@ -237,7 +240,7 @@ export function parseRecipeText(text) {
       continue;
     }
     if (SUB_HEAD.test(deco) && (mode === "ing" || mode === "none")) { mode = "ing"; continue; }
-    if (STEP_HEAD.test(deco.replace(EMOJI, "").trim())) { mode = "step"; continue; }
+    if (STEP_HEAD.test(deco.replace(EMOJI, "").trim()) || (mode !== "none" && NAMED_STEP_HEAD.test(deco.replace(EMOJI, "").trim()))) { mode = "step"; continue; }
     if (MEMO_HEAD.test(deco.replace(EMOJI, "").trim()) && mode !== "none") { mode = "memo"; continue; }
     if (PROMO.test(line) && !STEP_NUM.test(line)) { if (mode === "step" || mode === "memo" || mode === "after") mode = "done"; continue; }
     if (mode === "done") continue;
