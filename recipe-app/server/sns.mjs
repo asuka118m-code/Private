@@ -9,10 +9,23 @@ const get = (url, accept = "text/html") =>
 export function instagramEmbedCaption(html) {
   const $ = cheerio.load(html);
   const cap = $(".Caption").first();
-  if (!cap.length) return "";
+  if (!cap.length) return captionFromJson(html);
   cap.find(".CaptionUsername, .CaptionComments").remove();
   cap.find("br").replaceWith("\n");
   return cap.text().replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").trim();
+}
+
+/** ページに埋め込まれたデータ（"edge_media_to_caption" や "caption":{"text":…}）からキャプションを探す */
+export function captionFromJson(html) {
+  let s = String(html);
+  // データが文字列の中にさらに入っている（\" になっている）ときは一段ほどく
+  for (let i = 0; i < 2 && !/"edge_media_to_caption"|"caption":\{/.test(s) && /\\"(edge_media_to_caption|caption)\\"/.test(s); i++) {
+    s = s.replace(/\\(["\\\/])/g, "$1");
+  }
+  const m = s.match(/"edge_media_to_caption"\s*:\s*\{\s*"edges"\s*:\s*\[\s*\{\s*"node"\s*:\s*\{[^{}]*?"text"\s*:\s*"((?:[^"\\]|\\.)*)"/)
+    || s.match(/"caption"\s*:\s*\{[^{}]*?"text"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+  if (!m) return "";
+  try { return JSON.parse(`"${m[1]}"`).trim(); } catch { return ""; }
 }
 
 /** YouTube のページに入っている概要欄の全文 */
@@ -29,8 +42,21 @@ export async function fetchFullCaption(target, html) {
     if (/(^|\.)instagram\.com$/i.test(host)) {
       const code = target.pathname.match(/\/(?:p|reels?|tv)\/([\w-]+)/)?.[1];
       if (!code) return "";
-      const r = await get(`https://www.instagram.com/p/${code}/embed/captioned/`);
-      return r.ok ? instagramEmbedCaption(await r.text()) : "";
+      const found = [captionFromJson(html || "")];
+      const r = await get(`https://www.instagram.com/p/${code}/embed/captioned/`).catch(() => null);
+      if (r?.ok) found.push(instagramEmbedCaption(await r.text()));
+      if (!found.some(Boolean)) {
+        // リール（/reel/…）のURLだとログイン画面になることがあるので、投稿（/p/…）のURLでプレビュー情報を取り直す
+        const r2 = await fetch(`https://www.instagram.com/p/${code}/`, {
+          headers: { "user-agent": "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)", "accept-language": "ja,en;q=0.8" },
+          signal: AbortSignal.timeout(10000),
+        }).catch(() => null);
+        if (r2?.ok) {
+          const $ = cheerio.load(await r2.text());
+          found.push($('meta[property="og:description"]').attr("content") || "");
+        }
+      }
+      return found.sort((a, b) => b.length - a.length)[0] || "";
     }
     if (/(^|\.)tiktok\.com$/i.test(host)) {
       const r = await get(`https://www.tiktok.com/oembed?url=${encodeURIComponent(target.href)}`, "application/json");

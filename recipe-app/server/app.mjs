@@ -109,6 +109,11 @@ app.post("/api/import/url", async (req, res) => {
       return res.json({ recipes: recipes.slice(0, 1), imageUrl: parsed.imageUrl, method: "ai" });
     }
     const fromCaption = parsed.description ? parseRecipeText(parsed.description) : null;
+    // SNSで投稿の文章が読めなかった時（ログイン画面が返ってきた時など）は、画面の文字を取り込まない
+    const isSns = /(^|\.)(instagram\.com|threads\.net|facebook\.com|tiktok\.com)$/i.test(target.hostname);
+    if (isSns && !(fromCaption && (fromCaption.ingredients.length || fromCaption.steps.length))) {
+      return res.status(422).json({ error: "投稿の文章を読み取れませんでした（ログインが必要な投稿かもしれません）。キャプションをコピーして「テキスト」から取り込んでください" });
+    }
     const guess = fromCaption && (fromCaption.ingredients.length || fromCaption.steps.length) ? fromCaption : parseRecipeText(parsed.pageText || "");
     // キャプションから読めた時はその料理名、読めない時はページの題名を整えて使う
     const title = (fromCaption && guess === fromCaption && guess.title) || cleanTitle(snsTitle(parsed.title)) || guess.title;

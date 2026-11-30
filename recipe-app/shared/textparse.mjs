@@ -169,7 +169,7 @@ function splitIngredientLine(line) {
 /** キャプションの1行から料理名だけを取り出す */
 export function cleanTitle(raw) {
   let s = String(raw || "").replace(/#\S+/g, "").trim();
-  const quoted = s.replace(EMOJI, "").match(/[「『【]([^」』】]{2,30})[」』】]/);
+  const quoted = s.replace(EMOJI, "").match(/[「『【《≪〈]\s*([^」』】》≫〉]{2,30}?)\s*[」』】》≫〉]/);
   if (quoted && !/保存版|PR|簡単|時短|節約|必見|人気|殿堂|大好評|リピ|絶品|話題/.test(quoted[1])) s = quoted[1];
   s = s.replace(/[【\[][^】\]]*[】\]]/g, " "); // 【保存版】などのタグ
   s = s.replace(EMOJI, " ").replace(/[＼\\\/／]/g, " ").replace(/\s+/g, " ").trim();
@@ -240,6 +240,7 @@ export function parseRecipeText(text) {
       continue;
     }
     if (SUB_HEAD.test(deco) && (mode === "ing" || mode === "none")) { mode = "ing"; continue; }
+    if (mode === "none" && /^(レシピ|recipe)/i.test(deco) && STEP_HEAD.test(deco.replace(EMOJI, "").trim())) continue;
     if (STEP_HEAD.test(deco.replace(EMOJI, "").trim()) || (mode !== "none" && NAMED_STEP_HEAD.test(deco.replace(EMOJI, "").trim()))) { mode = "step"; continue; }
     if (MEMO_HEAD.test(deco.replace(EMOJI, "").trim()) && mode !== "none") { mode = "memo"; continue; }
     if (PROMO.test(line) && !STEP_NUM.test(line)) { if (mode === "step" || mode === "memo" || mode === "after") mode = "done"; continue; }
@@ -274,7 +275,7 @@ export function parseRecipeText(text) {
   if (!title) {
     const ok = titleCands.filter((l) => !isTagline(l));
     const cand = ok.find((l) => { const c = cleanTitle(l); return c.length >= 2 && c.length <= 25 && !isProse(l) && !/(です|ます|でした|ました|よね|かな)[!！。♪〜~]*$/.test(c); }) ?? ok[0] ?? titleCands[0] ?? "";
-    const quoted = titleCands.find((l) => /[「『【][^」』】]{2,30}[」』】]/.test(l) && !/^[【\[][^】\]]*[】\]]$/.test(l.trim()));
+    const quoted = titleCands.find((l) => /[「『【《≪〈][^」』】》≫〉]{2,30}[」』】》≫〉]/.test(l) && !/^[【\[][^】\]]*[】\]]$/.test(l.trim()));
     title = cleanTitle(quoted ?? cand);
   }
   servings ||= lines.map(findServings).find(Boolean) ?? "";
