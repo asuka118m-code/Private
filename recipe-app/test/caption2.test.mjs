@@ -146,3 +146,40 @@ describe("紹介文が先にあるおにぎりの投稿", () => {
     expect(r.title).toBe("忙しい朝の味方になる冷凍おにぎり");
   });
 });
+
+describe("《料理名》・(2)の番号・レシピはこちら↓", () => {
+  it("明太エビネギ春巻き", () => {
+    const r = parseRecipeText(`今年一番リピートしてる春巻き
+レシピはこちら↓↓↓
+………………………………………………
+《 明太エビネギ春巻き🦐 》
+・えび　　　　　　10個
+・明太子　　　　　120g
+・白ネギ　　　　　1本
+・春巻きの皮　　　5枚
+・レモン　　　　　1/8
+■マヨネーズ　　　大さじ4
+1）えびは背わたをとり、半分に刻む。
+(2) ネギも細かくしてしておく。
+(3) えび、ねぎ、明太子、マヨネーズを混ぜる
+(4) 春巻きの皮に包む
+(5) 170度の油で3〜4分揚げたら完
+成！
+お好みでレモンをしぼって🍋✨
+………………………………………………
+#春巻きレシピ #春巻き #えびレシピ`);
+    expect(r.title).toBe("明太エビネギ春巻き");
+    expect(r.ingredients.map((i) => i.name)).toEqual(["えび", "明太子", "白ネギ", "春巻きの皮", "レモン", "マヨネーズ"]);
+    expect(r.ingredients[0].amount).toBe("10個");
+    expect(r.steps).toHaveLength(5);
+    expect(r.steps[0]).toBe("えびは背わたをとり、半分に刻む。");
+    expect(r.steps[4]).toMatch(/^170度の油で3〜4分揚げたら完成！/);
+  });
+});
+describe("埋め込みデータからのキャプション", () => {
+  it("edge_media_to_caption（文字列の中に入っている形も）", async () => {
+    const { captionFromJson } = await import("../server/sns.mjs");
+    expect(captionFromJson(`{"edge_media_to_caption":{"edges":[{"node":{"text":"春巻き\\n・えび 10個"}}]}}`)).toBe("春巻き\n・えび 10個");
+    expect(captionFromJson(`"{\\"caption\\":{\\"pk\\":\\"1\\",\\"text\\":\\"春巻き\\\\n・えび 10個\\"}}"`)).toBe("春巻き\n・えび 10個");
+  });
+});
