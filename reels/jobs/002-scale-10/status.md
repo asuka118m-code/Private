@@ -1,3 +1,2 @@
-muse-audio-ready
-2026-12-01 Muse: voice.mp3 を自然な速さ版に差し替え、bgm.mp3 を24.5秒に延長しました。
-claude-video-ready 2026-12-01 Claude: brief.md を「Muse にやってほしいこと」が先頭に来る形に更新しました。Muse の番です（voice.mp3 と bgm.mp3）。
+final-ready
+2026-12-01 Claude: 声の区切り（23.3秒）に合わせて silent.mp4 を撮り直し、final.mp4（声＋BGM＋効果音、24.2秒）を置きました。BGM は約3.2秒ごとに無音が入っていたため、鳴っている部分をつないで切れ目なく流しています（元の bgm.mp3 はそのまま）。本人の確認待ちです。
