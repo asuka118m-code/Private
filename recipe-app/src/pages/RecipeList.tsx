@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { coverOf, getSelectedCategory, listCategories, listRecipes, onDataChange, setSelectedCategory } from "../lib/db";
+import { coverOf, getSelectedCategory, listCategories, listRecipes, onDataChange, saveRecipe, setSelectedCategory } from "../lib/db";
 import { useSyncState } from "../lib/useSync";
 import type { Category, Recipe } from "../lib/types";
 import { StoredImage } from "../components/StoredImage";
+import { HeartButton } from "../components/HeartButton";
 import { cookedCount, daysSince, isCooked, lastCooked } from "../lib/cooked";
 import { ShareDialog } from "../components/ShareDialog";
 import { fetchInbox, fetchRequests, type FoodRequest, type InboxItem } from "../lib/share";
@@ -13,7 +14,7 @@ import { InboxBoard } from "../components/InboxBoard";
 import { ShoppingBoard } from "../components/ShoppingBoard";
 import { ownShopApi } from "../lib/shopping";
 
-type CookFilter = "all" | "cooked" | "notyet";
+type CookFilter = "all" | "cooked" | "notyet" | "fav";
 type SortKey = "updated" | "recent" | "longago";
 const FILTER_KEY = "recipe-app:cookFilter";
 const SORT_KEY = "recipe-app:sort";
@@ -69,6 +70,7 @@ export function RecipeList() {
     let list = inCat;
     if (cook === "cooked") list = list.filter(isCooked);
     if (cook === "notyet") list = list.filter((r) => !isCooked(r));
+    if (cook === "fav") list = list.filter((r) => r.favorite);
     const k = q.trim();
     if (k) list = list.filter((r) => r.title.includes(k) || r.ingredients.some((i) => i.name.includes(k)));
     const last = (r: Recipe) => lastCooked(r) ?? "";
@@ -139,6 +141,7 @@ export function RecipeList() {
           <button className={cook === "all" ? "on" : ""} onClick={() => chooseCook("all")}>すべて</button>
           <button className={cook === "cooked" ? "on" : ""} onClick={() => chooseCook("cooked")}>✓ 作った <span>{cookedN}</span></button>
           <button className={cook === "notyet" ? "on" : ""} onClick={() => chooseCook("notyet")}>まだ <span>{inCat.length - cookedN}</span></button>
+          <button className={`fav-tab ${cook === "fav" ? "on" : ""}`} onClick={() => chooseCook("fav")} aria-label="お気に入り">♥ <span>{inCat.filter((r) => r.favorite).length}</span></button>
         </div>
         <select className="input sort" value={sort} onChange={(e) => chooseSort(e.target.value as SortKey)} aria-label="並べ方">
           <option value="updated">新しく登録・更新した順</option>
@@ -151,6 +154,7 @@ export function RecipeList() {
           {q.trim() ? "見つかりませんでした" :
             cook === "cooked" && inCat.length ? (<>まだ「作った」記録がありません。<br />作ったらレシピの画面で「🍳 今日作った！」を押してください。</>) :
             cook === "notyet" && inCat.length ? (<>全部作りました！🎉</>) :
+            cook === "fav" && inCat.length ? (<>お気に入りはまだありません。<br />レシピの ♡ を押すと、ここに集まります。</>) :
             current ? (<>このカテゴリにはまだレシピがありません。<br />上の「＋ レシピを選んで追加」から入れられます。</>) :
             (<>まだレシピがありません。<br />右下の「＋」から追加しましょう。</>)}
         </div>
@@ -168,6 +172,7 @@ export function RecipeList() {
                 ) : (
                   <span className="cook-badge want">作ってみたい</span>
                 )}
+                <HeartButton on={!!r.favorite} onToggle={() => saveRecipe({ ...r, favorite: !r.favorite })} className="on-card" />
                 <div className="card-body">
                   <div className="card-title">{r.title || "（無題）"}</div>
                   <div className="card-meta">

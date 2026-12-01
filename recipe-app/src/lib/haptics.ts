@@ -41,7 +41,7 @@ export function installHaptics() {
     const t = e.target as HTMLElement | null;
     if (!t || t.closest("#haptic-switch") || t === label) return;
     const el = t.closest<HTMLElement>(TARGETS);
-    if (!el || (el as HTMLButtonElement).disabled) return;
+    if (!el || (el as HTMLButtonElement).disabled || el.dataset.haptic === "off") return;
     const checked = el instanceof HTMLInputElement && el.type === "checkbox" && el.checked;
     haptic(checked || el.classList.contains("primary") ? "success" : "light");
   }, true);

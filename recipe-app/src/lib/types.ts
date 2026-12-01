@@ -26,6 +26,7 @@ export interface Recipe {
   coverImageId?: string; // 一覧に表示する画像（未指定なら自動）
   categoryIds?: string[]; // 入っているカテゴリ（複数可）
   cookedDates?: string[]; // 実際に作った日（"2026-11-23" の形、新しい順）
+  favorite?: boolean; // お気に入り
   memo: string;
   comments: Comment[];
   createdAt: number;
