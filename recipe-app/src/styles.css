@@ -349,3 +349,33 @@ input[type=checkbox]:checked { animation: pop .35s cubic-bezier(.34, 1.56, .64, 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===== お気に入りのハート ===== */
+.heart { position: relative; border: 0; background: none; padding: 6px; line-height: 0; color: #c9b8ad; }
+.heart svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; overflow: visible; transition: fill .2s ease, stroke .2s ease; }
+.heart.on { color: #ff4d6d; }
+.heart.on svg { fill: #ff4d6d; animation: heart-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
+.heart:active svg { transform: scale(.8); }
+@keyframes heart-pop { 0% { transform: scale(.2); } 50% { transform: scale(1.35); } 75% { transform: scale(.92); } 100% { transform: scale(1); } }
+.heart-burst { position: absolute; inset: 0; pointer-events: none; }
+.heart-ring { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%;
+  border: 3px solid #ff8fa3; animation: heart-ring .45s ease-out forwards; }
+@keyframes heart-ring { from { transform: scale(.5); opacity: 1; } to { transform: scale(4.2); opacity: 0; border-width: 0; } }
+.heart-burst i { position: absolute; left: 50%; top: 50%; font-style: normal; font-size: 11px; line-height: 1; margin: -6px 0 0 -4px; color: #ff6b88;
+  animation: heart-fly .7s cubic-bezier(.2, .8, .3, 1) forwards; }
+.heart-burst i:nth-child(odd) { color: #ffb3c1; font-size: 9px; }
+@keyframes heart-fly {
+  0% { transform: rotate(var(--a)) translateY(0) scale(.3); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1); opacity: 0; }
+}
+.heart.big svg { width: 32px; height: 32px; }
+.title-row { display: flex; align-items: center; gap: 6px; }
+.title-row .recipe-title { flex: 1; }
+.title-row .heart { margin-top: 10px; }
+/* 一覧のカードの右上 */
+.heart.on-card { position: absolute; top: 4px; right: 4px; z-index: 1; color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.heart.on-card svg { width: 24px; height: 24px; }
+.heart.on-card.on { color: #ff4d6d; }
+.seg button.fav-tab { color: #ff4d6d; }
+.seg button.fav-tab.on { background: #ff4d6d; color: #fff; }

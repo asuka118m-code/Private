@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
+import { HeartButton } from "../components/HeartButton";
 import { coverOf, deleteRecipe, getRecipe, listCategories, listRecipes, newId, onDataChange, putImage, saveRecipe, setSelectedCategory } from "../lib/db";
 import type { Category, Recipe } from "../lib/types";
 import { IngredientsPanel } from "../components/IngredientsPanel";
@@ -111,7 +112,10 @@ export function RecipeDetail() {
       </header>
 
       {cover && <StoredImage id={cover} className="hero" onClick={() => setView(cover)} />}
-      <h1 className="recipe-title">{r.title}</h1>
+      <div className="title-row">
+        <h1 className="recipe-title">{r.title}</h1>
+        <HeartButton on={!!r.favorite} onToggle={() => update({ favorite: !r.favorite })} className="big" />
+      </div>
       {r.servings && <div className="servings">{r.servings}</div>}
       {(() => {
         const mine = cats.filter((c) => r.categoryIds?.includes(c.id));
