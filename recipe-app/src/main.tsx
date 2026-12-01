@@ -15,8 +15,10 @@ import { FriendAcceptPage, FriendRecipesRoute, FriendsPage } from "./pages/Frien
 import { SharedShopPage, ShopSelectPage } from "./pages/ShopPages";
 import "./styles.css";
 import { initSync } from "./lib/useSync";
+import { installHaptics } from "./lib/haptics";
 
 initSync();
+installHaptics();
 
 if ("serviceWorker" in navigator && import.meta.env.PROD) navigator.serviceWorker.register("/sw.js");
 

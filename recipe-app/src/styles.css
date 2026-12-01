@@ -310,3 +310,42 @@ button.notice { width: 100%; text-align: left; border: 0; font: inherit; cursor:
 .shop-share { margin-top: 6px; }
 .shop-in { display: inline-flex; align-items: center; gap: 4px; }
 .shop-msg { text-align: right; margin: -6px 0 8px; }
+
+/* ===== 押した時の質感 ===== */
+html { -webkit-tap-highlight-color: transparent; }
+button, .btn, .chip, .fab, .card, .view-tabs > *, .tabs button, .shop-item, label.check {
+  transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease, background-color .2s ease, filter .15s ease;
+  -webkit-user-select: none; user-select: none;
+}
+/* 押している間：ぷにっと沈む */
+button:not(:disabled):active, .btn:not(:disabled):active, .chip:active, .view-tabs > *:active, .tabs button:active {
+  transform: scale(.94); transition-duration: .08s; filter: brightness(.96);
+}
+.card:active { transform: scale(.97); box-shadow: 0 0 0 rgba(80,50,30,0); transition-duration: .08s; }
+.fab:active { transform: scale(.88) rotate(-8deg); transition-duration: .08s; }
+.btn.primary:not(:disabled):active { filter: brightness(.9); }
+
+/* 選ばれた時：ぽよんと弾む */
+@keyframes pop { 0% { transform: scale(.9); } 55% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.chip.on, .view-tabs > .on, .tabs button.on { animation: pop .35s cubic-bezier(.34, 1.56, .64, 1); }
+
+/* チェックボックス：入れた時に弾む */
+input[type=checkbox] { accent-color: var(--accent); transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+input[type=checkbox]:active { transform: scale(.8); }
+input[type=checkbox]:checked { animation: pop .35s cubic-bezier(.34, 1.56, .64, 1); }
+
+/* 画面が切り替わる時：ふわっと出る */
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+#root > .page, #root > .shared-page { animation: page-in .28s ease-out; }
+
+/* 一覧のカード：順番にふわっと並ぶ */
+@keyframes card-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.recipe-grid > li { animation: card-in .35s ease-out backwards; }
+.recipe-grid > li:nth-child(2) { animation-delay: .03s; } .recipe-grid > li:nth-child(3) { animation-delay: .06s; }
+.recipe-grid > li:nth-child(4) { animation-delay: .09s; } .recipe-grid > li:nth-child(5) { animation-delay: .12s; }
+.recipe-grid > li:nth-child(6) { animation-delay: .15s; } .recipe-grid > li:nth-child(n+7) { animation-delay: .18s; }
+
+/* 動きを減らす設定の人には動かさない */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
