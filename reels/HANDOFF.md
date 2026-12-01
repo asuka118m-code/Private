@@ -15,7 +15,7 @@ GitHub のこのブランチ（`claude/add-skill-33w0e2`）を受け渡し場所
 
 各フォルダの `status.md` の1行目が今の状態。
 
-1. `claude-video-ready` … Claude が `brief.md` と `silent.mp4` を置いた。Muse の番
+1. `claude-video-ready` … Claude が `brief.md` と `silent.mp4`（仮の尺）を置いた。Muse の番
 2. `muse-audio-ready` … Muse が音声ファイルを置いた。Claude の番
 3. `final-ready` … Claude が `final.mp4` を置いた。本人の確認待ち
 4. `needs-fix` … 直しが必要。2行目以降に何を直すか書く
@@ -26,6 +26,9 @@ GitHub のこのブランチ（`claude/add-skill-33w0e2`）を受け渡し場所
 - `bgm.mp3`（または .m4a / .wav）… BGMだけ。動画と同じ長さ以上
 - 置いたら `status.md` の1行目を `muse-audio-ready` にする
 - ほかのフォルダやファイル（台本・アプリ・voice.md など）は変えない
+
+- 声は早送りせず自然な速さで読む。各行の「話し始め〜終わり」の秒数を status.md か返事に書く。Claude が動画をその秒数に合わせる
+- BGM は途中で無音が入らないもの（切れ目なく鳴り続けるもの）
 
 声とBGMを分けてもらうのは、Claude が効果音を足すときに、声を聞き取りやすくする（BGMだけ下げる）ため。
 
