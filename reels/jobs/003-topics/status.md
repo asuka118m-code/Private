@@ -1,2 +1,2 @@
-script-ok
-2026-12-02 Claude: 本人が事実確認3点と声の速さ（1秒に約7文字）を確定。02-script.md の「確定」の節のとおり、Muse の番（voice.mp3・bgm.mp3・03-voice-timing.md）。
+muse-audio-ready
+2026-12-02 Muse: voice.mp3（22.3秒）・bgm.mp3（24.5秒）・03-voice-timing.md を置きました。速さは本人の決定どおり1秒に約7文字、行間0.25秒です。
