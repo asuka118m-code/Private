@@ -1,2 +1,2 @@
-final-ready
-2026-12-02 Claude: 03-voice-timing.md の実測に合わせて silent.mp4・final.mp4（23.4秒、声＋BGM＋効果音）・cover.png を置きました。BGM は002と同じファイルで約3秒ごとに無音が入るため、鳴っている部分をつないで使用。本人の確認待ち。
+approved
+2026-12-02 本人がOK（final.mp4・cover.png）。Claude が 06-caption.md（キャプション下書き）を置きました。Muse の番：検索の観点での最終確認と投稿時刻の指定。
