@@ -1,2 +1,2 @@
-approved
-2026-12-02 本人がOK（final.mp4・cover.png）。Claude が 06-caption.md（キャプション下書き）を置きました。Muse の番：検索の観点での最終確認と投稿時刻の指定。
+scheduled
+2026-12-02 本人が投稿予約まで完了。投稿後は 7. 振り返り（Muse が翌日・3日後・7日後の数字）。
