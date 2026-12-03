@@ -1,2 +1,3 @@
 script-draft
-2026-12-03 Claude: 写真の準備と仮の動画（preview.mp4、音なし）を置きました。Muse の番：02-script.md の添削（特にフック）と、完成のプレート写真をこのフォルダに置くこと。
+2026-12-03 Muse: 02-script.md は題材違いのため書き直しを依頼しました。詳細は 02-script.md 末尾「Muse の添削」。完成プレート写真 plate-finished.jpg をフォルダに配置済み。
+
