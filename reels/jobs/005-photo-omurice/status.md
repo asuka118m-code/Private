@@ -1,0 +1,1 @@
+muse-photo-draft-ready
