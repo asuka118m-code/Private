@@ -1,2 +1,2 @@
-final-ready
-2026-12-03 Claude: 03-voice-timing.md の実測に合わせて映像を組み、全体を1.12倍（声が約6文字/秒だったため、本人の決めた約7文字/秒にそろえた）。final.mp4（26.6秒、声＋BGM＋効果音）と cover.png を置きました。BGMは今回無音の切れ目なし。本人の確認待ち。
+approved
+2026-12-03 本人がOK（final.mp4・cover.png）。Claude が 06-caption.md を置きました。Muse の番：キャプションの最終確認と投稿時刻。
