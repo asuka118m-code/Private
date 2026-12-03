@@ -1,3 +1,3 @@
-script-draft
-2026-12-03 Muse: 02-script.md は題材違いのため書き直しを依頼しました。詳細は 02-script.md 末尾「Muse の添削」。完成プレート写真 plate-finished.jpg をフォルダに配置済み。
+muse-script-checked
+2026-12-03 Muse: 現行台本を添削しました（02-script.md「Muse の添削」）。フックは①を短縮した案を推奨。皮の切り方（3等分／半分）は本人確認が必要、材料の不足（粒マスタード等）は台本の直しが必要です。
 
