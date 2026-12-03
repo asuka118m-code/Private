@@ -1,2 +1,2 @@
-approved
-2026-12-03 本人がOK（final.mp4・cover.png）。Claude が 06-caption.md を置きました。Muse の番：キャプションの最終確認と投稿時刻。
+ready-to-post
+2026-12-03 Claude: 投稿用キャプション最終版（06-caption.md 末尾）。final.mp4・cover.png は本人確認済み。投稿予約：2026-12-04（金）20:30 JST。
