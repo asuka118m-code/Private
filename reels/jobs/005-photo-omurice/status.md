@@ -1,2 +1,2 @@
 claude-checked
-2026-12-03 Claude: 02-claude-check.md（縦4:5の画像 omurice-4x5.jpg と最終版キャプション）。本人の最終確認のあと、Muse が 2026-12-05（土）12:00 に予約。
+2026-12-03 Claude: 背景を木目の机＋ランチョンマットに変更（本人の希望）。omurice-wood-A.jpg / omurice-wood-B.jpg のどちらにするか本人が選択中。キャプションは 02-claude-check.md の最終版。投稿は 2026-12-05（土）12:00。
