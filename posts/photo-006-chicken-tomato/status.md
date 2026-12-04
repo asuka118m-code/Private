@@ -1,2 +1,2 @@
 claude-caption-ready
-2026-12-04 Claude: 画像2枚と 02-caption.md（キャプション下書き）を置きました。Muse の番：キャプションの最終確認と投稿時刻。
+2026-12-04 Claude: 本人がキャプション下書きをOK。Muse の番：検索の観点の最終確認と投稿時刻。画像は photo-4x5.jpg・photo2-4x5.jpg の2枚。
