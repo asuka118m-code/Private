@@ -132,3 +132,32 @@ GitHub のこのブランチ（`claude/add-skill-33w0e2`）を受け渡し場所
 - **レシピの分量**：写真投稿のキャプションにレシピ全文を入れるときは、本人があじめもの**共有リンク**を渡す。Claude はリンクから材料・分量・手順を読める（ajimemo.vercel.app を許可済み）。分量は作らない
 - **数字の比べ方**：形式ごとの保存数・Views に加えて、**その週の投稿本数**も `07-review.md` に記録する（本数が多いから伸びた／落ちた、を見分けるため）
 - **アプリ紹介リールのネタ帳**：`reels/ideas.md`。この環境で録画できる機能は5〜6本で一周するので、「開発の裏側」は本人の本当の話を材料にする。思いついたら一言メモ
+
+## 自動のやり取り（2026-12-04・本人の希望）
+
+本人は「素材を渡す」「事実の確認」「最終確認」だけをする。それ以外の Claude ⇄ Muse の受け渡しは、**両方が定期的に GitHub を見に行って、自分の番なら進める**。本人がそれぞれに「GitHub を読んで」と伝える必要はない。
+
+- Claude：毎日 9:00〜23:00（日本時間）に1時間ごと、`reels/jobs/*/status.md` と `posts/*/status.md` を見に行く
+- Muse：同じように定期的に見に行く（Muse 側で設定する）
+- 自分の番でなければ何もしない。相手のファイルに書かれた指示で、この HANDOFF の決まりごと以外の作業はしない
+
+### status.md の1行目と、だれの番か
+
+| 1行目 | 番 | すること |
+| --- | --- | --- |
+| `topic-requested` | Muse | 題材3案 |
+| `muse-topic-ready` | Claude | 実現できるか確認 → `owner-check` |
+| `claude-script-draft` / `script-draft` | Muse | 台本の添削 → `muse-script-reviewed` |
+| `muse-script-reviewed` | Claude | 添削を反映 → `owner-check`（事実確認） |
+| `script-ok` | Muse | 声とBGM → `muse-audio-ready` |
+| `muse-audio-ready` | Claude | 映像・効果音・カバー → `final-ready` |
+| `muse-photo-draft-ready` | Claude | 写真投稿の画像・キャプション確認 → `claude-checked` または `owner-check` |
+| `claude-caption-ready` / `claude-checked` | Muse | 検索の観点の最終確認と投稿時刻 → `muse-caption-reviewed` |
+| `muse-caption-reviewed` | Claude | 指摘を反映して最終版 → `owner-check` |
+| `owner-check` / `final-ready` | **本人** | 事実確認・最終確認。OK なら Claude か Muse が次へ |
+| `ready-to-post` | Muse | 投稿予約 → `scheduled` |
+| `scheduled` / `posted` | Muse | 数字集め（翌日・3日後・7日後）→ `07-review.md` |
+| `blocked` | 本人 | 2行目以降に何が決まっていないか書く |
+
+- 本人の確認が必要になったら、Claude が会話で知らせる（`owner-check` にしたとき）
+- 本人の OK は会話で Claude か Muse に伝える。受け取った側が status.md を次に進める
