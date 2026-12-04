@@ -1,2 +1,2 @@
-claude-caption-ready
-2026-12-04 Claude: 本人がキャプション下書きをOK。Muse の番：検索の観点の最終確認と投稿時刻。画像は photo-4x5.jpg・photo2-4x5.jpg の2枚。
+ready-to-post
+2026-12-04 Claude: 投稿用キャプション最終版（02-caption.md 末尾）。本人の最終確認のあと、Muse が 2026-12-06（日）12:00 に予約。
