@@ -13,7 +13,6 @@ m=Image.new('L',(D*4,D*4),0); ImageDraw.Draw(m).ellipse((0,0,D*4-1,D*4-1),fill=2
 for f,(x,y,r) in C.items():
     im=ImageOps.exif_transpose(Image.open(f)).convert('RGB')
     rr=int(r*(0.93 if f.startswith('05') else 0.99))
-    im.crop((x-rr,y-rr,x+rr,y+rr)).resize((D,D),Image.LANCZOS).pipe if False else None
     place(im.crop((x-rr,y-rr,x+rr,y+rr)).resize((D,D),Image.LANCZOS),cmask).save(f'{S}/comp/{f}',quality=92)
 fs=sorted(glob.glob(f'{S}/comp/[01]*.jpg'))
 sheet=Image.new('RGB',(270*6,360*3),'black')
