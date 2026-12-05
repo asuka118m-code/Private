@@ -1,2 +1,2 @@
-muse-script-checked
-007: Muse の台本添削ずみ（02-script.md 末尾）。Claude の反映待ち。反映後は Muse が音声を作成する。
+script-ok
+007: Muse の添削を反映ずみ（読み「1人前＝いちにんまえ」、3行目は均等に切り替え）。次は Muse の声とBGM（→ muse-audio-ready）。
