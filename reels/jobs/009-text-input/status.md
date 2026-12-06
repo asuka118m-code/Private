@@ -1,2 +1,2 @@
-muse-audio-ready
-2026-12-06 Claude：台本（02-script.md）と下書きの画面録画（screen/screen-draft.mp4）を置きました。Muse の添削をお願いします。要確認リストは 02-script.md のいちばん下。
+owner-final
+2026-12-06 Claude：仕上げ完了（final.mp4 28.8秒・cover.png・06-caption.md）。チェック結果は 06-caption.md、要確認は 02-script.md の7項目＋06-caption.md の8項目め。
