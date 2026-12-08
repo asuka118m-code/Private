@@ -4,8 +4,8 @@
 set -e
 V=$1; H=$2; O=$3; J=$(cd "$(dirname "$0")/.." && pwd)
 L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
-pops="2780 3710 8310 10190 12290 14650 17090 18970 23350 27270"   # 2〜11行目の頭（03-voice-timing.md）
-taps="15770 16540 17230 19210 23530"                                # 録画のタップ（スクショ・テキスト・戻る・しょうが焼き×2）
+pops="3030 4030 8380 10540 12250 14630 17230 19240 23820 27650 30360"   # テロップが変わる時刻（03-voice-timing.md 第2版＋無音から測った文の切れ目）
+taps="15790 16530 17380 19490 24040"                                # 録画のタップ（スクショ・テキスト・戻る・しょうが焼き×2）
 ins=""; fl=""; k=3
 for d in $pops; do ins="$ins -i $H/pop.wav"; fl="$fl[$k]adelay=$d,volume=0.35[s$k];"; k=$((k+1)); done
 for d in $taps; do ins="$ins -i $H/tap.wav"; fl="$fl[$k]adelay=$d,volume=0.4[s$k];"; k=$((k+1)); done
