@@ -16,9 +16,7 @@ import { SharedShopPage, ShopSelectPage } from "./pages/ShopPages";
 import "./styles.css";
 import { initSync } from "./lib/useSync";
 import { installHaptics } from "./lib/haptics";
-import { installImeFix } from "./lib/imeFix";
 
-installImeFix();
 initSync();
 installHaptics();
 
