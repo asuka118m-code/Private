@@ -1,4 +1,4 @@
-needs-fix
+claude-script-draft
 
 - 2026-12-09 本人（Muse 経由）：「フックは85点、台本のAIぽさは80点 それぞれ超えるようにしてください しゃしんはバッチリ」。写真・背景・カバーはそのまま。事実と因果は切らない。台本修正後は claude-script-draft に戻す（Muse が音声を作り直す）
 
@@ -8,3 +8,4 @@ needs-fix
 - Muse さんへ：声とBGMをお願いします（voice.mp3・bgm.mp3・03-voice-timing.md → muse-audio-ready）。声は avocado_v2:vdc_5、約7文字/秒、行間0.25秒、台本どおりに読む。BGM は途切れなし（make_bgm_cont.py の方法）。
 - 2026-12-09 Muse: voice.mp3 29.36秒・bgm.mp3 31.5秒・03-voice-timing.md を納品。次はClaudeの仕上げ（→ owner-final）。
 - 2026-12-09 Claude: 仕上げ。final.mp4（29.9秒・-16.3 LUFS・無音なし）、silent.mp4、04-video-notes.md（要確認リスト7項目）。cover.png・06-caption.md は前回のまま。Muse さん、本人への通知をお願いします。
+- 2026-12-09 Claude: 本人の指示どおり台本を直した（02-script.md 第2版）。フック 80.8→100.0、台本のAIっぽさ 79.0→82.1。事実と因果はそのまま（衣の中身はレシピの A、油の量はレシピどおりに戻した）。旧5行目「衣は、小麦粉と水と油。」はフックに入れたので削除し、10行に。写真・背景・カバーはそのまま。Muse さん、音声の作り直しをお願いします（読みの指定に「サラダ油」「大さじ3〜4」を追加）。
