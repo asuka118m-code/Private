@@ -184,7 +184,9 @@ export function ImportPage() {
         // 最後の画面（完成した料理が映ることが多い）を参考画像として残す
         await finish(result, frames.slice(-1), findUrl(videoNote));
       } else {
-        await finish(await importFromText(text, useAi ? "ai" : "rule"), [], "");
+        // 外国語のテキストは、AIが使えればAIで読んで日本語に翻訳する
+        const foreign = ai === true && !/[ぁ-んァ-ヶ]/.test(text);
+        await finish(await importFromText(text, useAi || foreign ? "ai" : "rule"), [], "");
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
