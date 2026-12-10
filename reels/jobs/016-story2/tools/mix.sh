@@ -4,7 +4,7 @@
 set -e
 V=$1; H=$2; O=$3; J=$(cd "$(dirname "$0")/.." && pwd)
 L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
-pops="3680 4920 8700 11680 13700 15300 17070 18800 20370 23220 24360 27150 29930 34330 36510 37210"   # テロップが変わる時刻（03-voice-timing.md＋無音から測った文の切れ目）
+pops="3680 4920 8700 11680 13700 15300 17070 18800 20370 22380 25650 27630 32060 34430 36610 37310"   # テロップが変わる時刻（03-voice-timing.md 第3版＋無音から測った文の切れ目）
 taps="9330 16040"                                                   # 録画のタップ（しょうが焼きを開く×2）
 ins=""; fl=""; k=3
 for d in $pops; do ins="$ins -i $H/pop.wav"; fl="$fl[$k]adelay=$d,volume=0.35[s$k];"; k=$((k+1)); done
