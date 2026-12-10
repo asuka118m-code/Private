@@ -41,6 +41,14 @@ export async function importFromImages(images: Blob[]) {
   return post<ImportResult>("/api/import/image", { images: payload });
 }
 
+/** 動画から切り出した画面（とキャプション）をAIで読む */
+export async function importFromVideoFrames(frames: Blob[], caption: string) {
+  const payload = await Promise.all(frames.map(blobToBase64));
+  const size = payload.reduce((n, p) => n + p.data.length, 0);
+  if (size > 4_000_000) throw new Error("動画が長すぎます。1分くらいまでの動画でお試しください");
+  return post<ImportResult>("/api/import/video", { frames: payload, text: caption });
+}
+
 export async function fetchRemoteImage(url: string): Promise<Blob | null> {
   try {
     const r = await fetch(`/api/image?url=${encodeURIComponent(url)}`, { headers: await authHeader() });

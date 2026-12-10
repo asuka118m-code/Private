@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { aiStatus, fetchRemoteImage, findUrl, importFromImages, importFromText, importFromUrl, type ImportResult } from "../lib/api";
+import { aiStatus, fetchRemoteImage, findUrl, importFromImages, importFromText, importFromUrl, importFromVideoFrames, type ImportResult } from "../lib/api";
+import { extractFrames } from "../lib/videoFrames";
 import { clearPendingRequest, getPendingRequest, requestMemo, setDraft } from "../lib/draft";
 import { getSelectedCategory, listCategories, saveDraftAsRecipe } from "../lib/db";
 import type { RecipeDraft } from "../lib/types";
 import { ImagePicker } from "../components/ImagePicker";
 import { StoredImage } from "../components/StoredImage";
 
-type Tab = "url" | "image" | "text";
+type Tab = "url" | "image" | "video" | "text";
 
 const TEMPLATE = `レシピ名：肉じゃが
 材料（2人分）
@@ -50,6 +51,9 @@ export function ImportPage() {
   const [url, setUrl] = useState("");
   const [text, setText] = useState("");
   const [images, setImages] = useState<Blob[]>([]);
+  const [video, setVideo] = useState<File | null>(null);
+  const [videoNote, setVideoNote] = useState(""); // 動画のキャプション・URL（あれば）
+  const [progress, setProgress] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [ai, setAi] = useState<boolean | null>(null);
@@ -172,6 +176,13 @@ export function ImportPage() {
     try {
       if (tab === "image") {
         await finish(await importFromImages(images), images, "");
+      } else if (tab === "video" && video) {
+        setProgress("動画から画面を切り出しています…");
+        const frames = await extractFrames(video, { onProgress: (d, t) => setProgress(`動画から画面を切り出しています… ${d}/${t}`) });
+        setProgress(`${frames.length}枚の画面をAIで読んでいます…`);
+        const result = await importFromVideoFrames(frames, videoNote.trim());
+        // 最後の画面（完成した料理が映ることが多い）を参考画像として残す
+        await finish(result, frames.slice(-1), findUrl(videoNote));
       } else {
         await finish(await importFromText(text, useAi ? "ai" : "rule"), [], "");
       }
@@ -179,6 +190,7 @@ export function ImportPage() {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
+      setProgress("");
     }
   }
 
@@ -215,7 +227,7 @@ export function ImportPage() {
     );
   }
 
-  const canRun = tab === "url" ? !!url.trim() : tab === "image" ? images.length > 0 : !!text.trim();
+  const canRun = tab === "url" ? !!url.trim() : tab === "image" ? images.length > 0 : tab === "video" ? !!video : !!text.trim();
 
   return (
     <div className="page">
@@ -231,9 +243,10 @@ export function ImportPage() {
       )}
 
       <div className="tabs">
-        <button className={tab === "url" ? "on" : ""} onClick={() => setTab("url")}>🔗 URL</button>
-        <button className={tab === "image" ? "on" : ""} onClick={() => setTab("image")}>🖼 スクショ</button>
-        <button className={tab === "text" ? "on" : ""} onClick={() => setTab("text")}>📝 テキスト</button>
+        <button className={tab === "url" ? "on" : ""} onClick={() => setTab("url")}><span className="ti">🔗</span>URL</button>
+        <button className={tab === "image" ? "on" : ""} onClick={() => setTab("image")}><span className="ti">🖼</span>スクショ</button>
+        <button className={tab === "video" ? "on" : ""} onClick={() => setTab("video")}><span className="ti">🎬</span>動画</button>
+        <button className={tab === "text" ? "on" : ""} onClick={() => setTab("text")}><span className="ti">📝</span>テキスト</button>
       </div>
 
       <section className="panel">
@@ -266,6 +279,20 @@ export function ImportPage() {
             </div>
           </>
         )}
+        {tab === "video" && (
+          <>
+            <p className="hint">
+              保存したレシピ動画（または画面収録）を選んでください。動画はこの端末の中で数秒ごとの画面に切り出され、画面に出ている文字（材料・分量・手順）をAIが読み取ります。動画そのものは送信・保存されません。
+              {ai === false && <><br /><b>※ 動画の読み取りにはAI設定が必要です。</b></>}
+            </p>
+            <label className="btn">
+              {video ? "別の動画を選ぶ" : "動画を選ぶ"}
+              <input type="file" accept="video/*" hidden onChange={(e) => { setVideo(e.target.files?.[0] ?? null); e.target.value = ""; }} />
+            </label>
+            {video && <p className="hint">🎬 {video.name || "動画"}（{(video.size / 1024 / 1024).toFixed(1)}MB）</p>}
+            <textarea className="input" rows={3} placeholder="キャプションや投稿のURL（あれば。一緒に読むと精度が上がります）" value={videoNote} onChange={(e) => setVideoNote(e.target.value)} />
+          </>
+        )}
         {tab === "text" && (
           <>
             <p className="hint">
@@ -295,7 +322,8 @@ export function ImportPage() {
             nav("/new");
           }}>このURLを参考にして手入力で作る</button>
         )}
-        <button className="btn primary wide" disabled={!canRun || busy || (tab === "image" && ai === false)} onClick={run}>
+        {busy && progress && <p className="hint center">{progress}</p>}
+        <button className="btn primary wide" disabled={!canRun || busy || ((tab === "image" || tab === "video") && ai === false)} onClick={run}>
           {busy ? "読み取り中…" : tab === "text" && !useAi ? "整えて取り込む" : "読み取る"}
         </button>
         {tab === "image" && images.length > 0 && (

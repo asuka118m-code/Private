@@ -30,7 +30,7 @@ textarea.input { resize: vertical; }
 .fab { position: fixed; right: 20px; bottom: calc(24px + env(safe-area-inset-bottom)); width: 60px; height: 60px; border-radius: 50%;
   background: var(--accent); color: #fff; font-size: 32px; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(232,116,59,.45); }
 .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-.tabs button { flex: 1; padding: 10px 0; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+.tabs button { flex: 1; min-width: 0; white-space: nowrap; font-size: 14px; padding: 10px 2px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
 .tabs button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
 .panel { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(80,50,30,.06); display: flex; flex-direction: column; gap: 10px; }
 .panel h2 { font-size: 16px; margin: 0; padding-left: 8px; border-left: 4px solid var(--accent); }
@@ -379,3 +379,6 @@ input[type=checkbox]:checked { animation: pop .35s cubic-bezier(.34, 1.56, .64, 
 .heart.on-card.on { color: #ff4d6d; }
 .seg button.fav-tab { color: #ff4d6d; }
 .seg button.fav-tab.on { background: #ff4d6d; color: #fff; }
+/* 取り込みのタブ：アイコンを上、文字を下に */
+.tabs button:has(.ti) { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; font-size: 13px; }
+.tabs .ti { font-size: 20px; line-height: 1; }
