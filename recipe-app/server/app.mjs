@@ -148,6 +148,20 @@ app.post("/api/import/image", async (req, res) => {
   }
 });
 
+// 動画から切り出した画面（端末で切り出したJPEG）をAIで読む
+app.post("/api/import/video", async (req, res) => {
+  const { frames, text } = req.body ?? {};
+  if (!Array.isArray(frames) || !frames.length) return res.status(400).json({ error: "画面がありません" });
+  if (frames.length > 40) return res.status(400).json({ error: "画面が多すぎます" });
+  if (!req.aiAllowed) return res.status(aiAvailable() ? 403 : 501).json({ error: aiAvailable() ? "このアカウントではAIは使えません" : "動画の読み取りにはAI設定（ANTHROPIC_API_KEY）が必要です" });
+  try {
+    const recipes = await extractWithClaude({ images: frames, text: String(text || "").slice(0, 5000), video: true });
+    res.json({ recipes: recipes.slice(0, 1), method: "ai" });
+  } catch (e) {
+    res.status(502).json({ error: errMsg(e) });
+  }
+});
+
 // 参考画像URLをプロキシして端末に保存できるようにする
 app.get("/api/image", async (req, res) => {
   try {

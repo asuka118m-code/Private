@@ -40,19 +40,26 @@ const SYSTEM = `あなたは料理レシピの整理係です。与えられた�
 - 複数のレシピが含まれていれば、それぞれ別のレシピとして recipes に入れる。
 - 日本語で出力する。`;
 
+const VIDEO_PROMPT = `これはレシピ動画から数秒ごとに切り出した画面です（時間順）。
+画面に出ている文字（テロップ・材料の一覧・分量）と映っている作業の流れから、レシピを1つにまとめてください。
+- 料理名は、画面やキャプションに出ている名前を使う。わからなければ見た目から短く付ける。
+- 材料と分量は、画面やキャプションに書かれているものだけを入れる。書かれていない分量は空にする（推測で数字を作らない）。
+- 作り方は、テロップと映像の流れから、短い手順に分ける。同じ内容が続く画面は1つの手順にまとめる。
+- 宣伝・あいさつ・「保存してね」などは入れない。`;
+
 let client;
 export function aiAvailable() {
   return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 }
 
-export async function extractWithClaude({ text, images = [] }) {
+export async function extractWithClaude({ text, images = [], video = false }) {
   client ??= new Anthropic();
   const content = [
     ...images.map((img) => ({
       type: "image",
       source: { type: "base64", media_type: img.mediaType, data: img.data },
     })),
-    { type: "text", text: text ? `以下からレシピを抽出してください。\n\n${text}` : "この画像からレシピを抽出してください。" },
+    { type: "text", text: video ? VIDEO_PROMPT + (text ? `\n\n投稿のキャプション（参考）:\n${text}` : "") : text ? `以下からレシピを抽出してください。\n\n${text}` : "この画像からレシピを抽出してください。" },
   ];
   // 軽量・低価格の Claude Haiku 5.5（環境変数 CLAUDE_MODEL で変更可）
   const response = await client.messages.create({
