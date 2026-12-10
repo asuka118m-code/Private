@@ -7,7 +7,7 @@ ph=Image.open(f'{J}/frames/31-cover.jpg').convert('RGB').resize((1080,1440),Imag
 c=Image.new('RGB',(1080,1920),BG); c.paste(ph,(0,240)); d=ImageDraw.Draw(c)
 d.rectangle((90,1240,989,1659),fill=(255,255,255),outline=ACC,width=5)
 f1=ImageFont.truetype(FB,92); f2=ImageFont.truetype(FR,46)
-lines=['野菜6種の','黒酢なし黒酢あん']
+lines=['野菜6種','黒酢ゼロの黒酢あん']
 x=(1080-max(d.textlength(s,font=f1) for s in lines))/2
 for i,s in enumerate(lines): d.text((x,1288+i*120-12),s,font=f1,fill=TXT)
 s='豚こまと野菜の黒酢あん風'; d.text(((1080-d.textlength(s,font=f2))/2,1560-8),s,font=f2,fill=ACC)
