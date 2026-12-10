@@ -38,6 +38,8 @@ const SYSTEM = `あなたは料理レシピの整理係です。与えられた�
 - 手順は作る順に1ステップずつ。番号や「STEP」は付けない。
 - 書かれていない材料や手順を創作しない。レシピが読み取れない場合は空配列にする。
 - 複数のレシピが含まれていれば、それぞれ別のレシピとして recipes に入れる。
+- 外国語のレシピは、料理名・材料名・手順を自然な日本語に翻訳する。材料名は日本で一般的な呼び方にする（例：scallion→長ねぎ、all-purpose flour→薄力粉）。
+- 海外の単位は、元の分量のあとに日本の単位を括弧で書き添える（例：1 cup→1カップ（240ml）、1 tbsp→大さじ1、8 oz→8オンス（約225g）、1 lb→1ポンド（約450g）、350°F→180℃）。
 - 日本語で出力する。`;
 
 const VIDEO_PROMPT = `これはレシピ動画から数秒ごとに切り出した画面です（時間順）。
@@ -51,6 +53,9 @@ let client;
 export function aiAvailable() {
   return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 }
+
+/** 日本語（ひらがな・カタカナ）が含まれているか */
+export const looksJapanese = (s) => /[ぁ-んァ-ヶ]/.test(String(s || ""));
 
 export async function extractWithClaude({ text, images = [], video = false }) {
   client ??= new Anthropic();

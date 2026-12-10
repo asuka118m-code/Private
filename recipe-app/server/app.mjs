@@ -3,7 +3,7 @@ import express from "express";
 import { createClient } from "@supabase/supabase-js";
 import { cleanTitle, parseRecipeHtml, parseRecipeText, snsCaption } from "./parse.mjs";
 import { fetchFullCaption, snsTitle } from "./sns.mjs";
-import { aiAvailable, extractWithClaude } from "./ai.mjs";
+import { aiAvailable, extractWithClaude, looksJapanese } from "./ai.mjs";
 import { appTemplate, renderSharePage } from "./ssr.mjs";
 
 const app = express();
@@ -100,6 +100,13 @@ app.post("/api/import/url", async (req, res) => {
     }
     if (parsed.found) {
       const { found, imageUrl, ...recipe } = parsed;
+      // 外国語のレシピサイトは、AIで日本語に翻訳する
+      const all = [recipe.title, ...recipe.ingredients.map((i) => i.name), ...recipe.steps].join(" ");
+      if (req.aiAllowed && !looksJapanese(all)) {
+        const text = [`料理名: ${recipe.title}`, `分量: ${recipe.servings}`, "材料:", ...recipe.ingredients.map((i) => `- ${i.name} ${i.amount}`), "作り方:", ...recipe.steps.map((s, n) => `${n + 1}. ${s}`)].join("\n");
+        const recipes = await extractWithClaude({ text });
+        if (recipes.length) return res.json({ recipes: recipes.slice(0, 1), imageUrl, method: "ai" });
+      }
       return res.json({ recipes: [recipe], imageUrl, method: "structured" });
     }
     // 投稿の説明文（SNSのキャプションなど）＋ページ本文から探す
