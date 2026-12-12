@@ -11,6 +11,7 @@ import { CategorySelectPage } from "./pages/CategorySelectPage";
 import { SharedRecipePage } from "./pages/SharedRecipePage";
 import { SharedEntryPage } from "./pages/SharedEntryPage";
 import { InboxSavePage } from "./pages/InboxSavePage";
+import { JoinPage } from "./pages/JoinPage";
 import { FriendAcceptPage, FriendRecipesRoute, FriendsPage } from "./pages/FriendsPage";
 import { SharedShopPage, ShopSelectPage } from "./pages/ShopPages";
 import "./styles.css";
@@ -43,6 +44,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/friends/:friendId" element={<FriendRecipesRoute />} />
         <Route path="/friends/:friendId/r/:recipeId" element={<SharedRecipePage />} />
         <Route path="/friend/:code" element={<FriendAcceptPage />} />
+        <Route path="/join/:code" element={<JoinPage />} />
         <Route path="/shop/:token" element={<SharedShopPage />} />
         <Route path="/shopping/select" element={<ShopSelectPage />} />
       </Routes>
