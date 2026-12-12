@@ -5,6 +5,58 @@ import type { SharedList } from "../lib/share";
 import { useSyncState } from "../lib/useSync";
 import { getMyName } from "../lib/profile";
 import { SharedListPage } from "./SharedListPage";
+import { canInvite, createInvite, joinUrl, listInvites, revokeInvite, type AccountInvite } from "../lib/invites";
+
+/** あじめもに招待：リンクを開いた人が自分でアカウントを作れる（招待できる人だけに表示） */
+function AccountInviteSection() {
+  const [ok, setOk] = useState(false);
+  const [invites, setInvites] = useState<AccountInvite[]>([]);
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const reload = () => listInvites().then(setInvites).catch((e) => setMsg(e.message));
+  useEffect(() => { canInvite().then((v) => { setOk(v); if (v) reload(); }); }, []);
+  if (!ok) return null;
+
+  async function send(code?: string) {
+    setMsg(""); setBusy(true);
+    try {
+      const c = code ?? (await createInvite()).code;
+      if (!code) reload();
+      const url = joinUrl(c);
+      const text = "あじめも（レシピ保存アプリ）に招待します！リンクを開いて「アカウントを作る」を押してね";
+      if (navigator.share) { try { await navigator.share({ title: "あじめもへの招待", text, url }); return; } catch (e) { if ((e as Error).name === "AbortError") return; } }
+      await navigator.clipboard?.writeText(url);
+      setMsg("招待リンクをコピーしました。LINEなどで送ってください");
+    } catch (e) { setMsg((e as Error).message); } finally { setBusy(false); }
+  }
+  const day = (t: number) => new Date(t).toLocaleDateString("ja-JP", { month: "numeric", day: "numeric" });
+
+  return (
+    <section className="panel">
+      <h2>✉️ あじめもに招待</h2>
+      <p className="hint small">まだアカウントがない人に送るリンクです。開いて名前・メール・パスワードを入れるだけでアカウントができ、あなたと自動で友だちになります。1つのリンクで1人まで・7日間有効です。</p>
+      <button className="btn primary" disabled={busy} onClick={() => send()}>招待リンクを作って送る</button>
+      {msg && <p className="hint small">{msg}</p>}
+      {invites.length > 0 && (
+        <ul className="friend-list">
+          {invites.map((i) => (
+            <li key={i.code}>
+              {i.usedName ? <span>✅ {i.usedName}さんが登録しました</span> : (
+                <>
+                  <button className="link" onClick={() => send(i.code)}>🔗 {day(i.createdAt)}に作ったリンク（{day(i.expiresAt)}まで）</button>
+                  <button className="link small" onClick={async () => {
+                    if (!confirm("この招待リンクを取り消しますか？")) return;
+                    try { await revokeInvite(i.code); reload(); } catch (e) { setMsg((e as Error).message); }
+                  }}>取り消し</button>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
 
 /** 友だち一覧と、友だち招待リンク */
 export function FriendsPage() {
@@ -44,9 +96,10 @@ export function FriendsPage() {
         <h1>👥 友だち</h1>
       </header>
       {myName === "" && <Link to="/settings" className="notice">👤 先に名前を登録してください（友だちに表示されます） ›</Link>}
+      <AccountInviteSection />
       <section className="panel">
         <h2>友だちを招待</h2>
-        <p className="hint small">招待リンクを送って、相手が開いて「友だちになる」を押すとつながります。相手もあじめものアカウントが必要です。友だちどうしは、お互いのレシピを見て、コメント・リクエスト・「自分のレシピに登録」ができます（編集はできません）。</p>
+        <p className="hint small">招待リンクを送って、相手が開いて「友だちになる」を押すとつながります。すでにあじめものアカウントを持っている人向けです。友だちどうしは、お互いのレシピを見て、コメント・リクエスト・「自分のレシピに登録」ができます（編集はできません）。</p>
         <button className="btn primary" onClick={invite}>招待リンクを送る</button>
         {code && (
           <>

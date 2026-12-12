@@ -58,6 +58,15 @@ SQL Editor で `supabase/006_friends.sql` の中身を全部貼り付けて **Ru
 
 SQL Editor で `supabase/007_shopping.sql` の中身を全部貼り付けて **Run**（1回だけ）。
 
+### 1-追加7. 招待リンク（相手が自分でアカウントを作る）用の設定
+
+1. SQL Editor で `supabase/008_account_invites.sql` の中身を全部貼り付けて **Run**（1回だけ）。
+2. Supabase の **Project Settings → API Keys** で秘密の鍵（`service_role` または `sb_secret_…`）をコピーし、
+   Vercel の Environment Variables に `SUPABASE_SERVICE_ROLE_KEY` として登録（Sensitive にする）→ Redeploy。
+   **この鍵はだれにも見せない・チャットに貼らない。**
+
+あとはアプリの「👥 友だち」→「招待リンクを作って送る」で、LINEなどに送るだけ。
+
 ## 2. Anthropic（スクショ読み取りのAI）
 
 AIを使わない場合（テキスト貼り付けだけで使う場合）はこの手順を飛ばしてOKです。

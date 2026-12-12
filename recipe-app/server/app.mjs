@@ -5,6 +5,7 @@ import { cleanTitle, parseRecipeHtml, parseRecipeText, snsCaption } from "./pars
 import { fetchFullCaption, snsTitle } from "./sns.mjs";
 import { aiAvailable, extractWithClaude, looksJapanese } from "./ai.mjs";
 import { appTemplate, renderSharePage } from "./ssr.mjs";
+import { inviteRoutes, makeAdmin } from "./invites.mjs";
 
 const app = express();
 app.use(express.json({ limit: "25mb" }));
@@ -25,6 +26,7 @@ async function userFrom(req) {
   const { data, error } = await supabase.auth.getUser(token);
   return error ? null : data.user;
 }
+const canInvite = (user) => !!user && (!allowed.length || allowed.includes((user.email || "").toLowerCase()));
 const aiAllowedFor = (user) => aiAvailable() && (!allowed.length || allowed.includes((user?.email || "").toLowerCase()));
 
 async function requireUser(req, res, next) {
@@ -64,8 +66,12 @@ app.get("/api/share-image/:owner/:image", async (req, res) => {
 
 app.get("/api/status", async (req, res) => {
   if (!supabase) return res.json({ ai: aiAvailable() });
-  res.json({ ai: aiAllowedFor(await userFrom(req)) });
+  const user = await userFrom(req);
+  res.json({ ai: aiAllowedFor(user), invite: canInvite(user) });
 });
+
+// アカウント招待リンク
+inviteRoutes(app, { admin: makeAdmin(SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY), userFrom, canInvite });
 
 app.use("/api/import", requireUser);
 app.use("/api/image", requireUser);

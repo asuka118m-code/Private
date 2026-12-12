@@ -89,6 +89,9 @@ export function RecipeList() {
           {!sync.enabled ? "設定" : !sync.session ? "ログイン" : sync.status === "syncing" ? "同期中…" : sync.status === "error" ? "⚠ 同期エラー" : "☁ 同期済み"}
         </Link>
       </header>
+      {params.get("joined") === "1" && sync.session && (
+        <Link to="/friends" className="notice">🎉 ようこそ！アカウントができました。「＋」からレシピを追加できます。友だちのレシピは「👥 友だち」から ›</Link>
+      )}
       {sync.enabled && !sync.session && (
         <Link to="/settings" className="notice">ログインすると、iPhone・iPadなど複数の端末でレシピが同期されます ›</Link>
       )}
