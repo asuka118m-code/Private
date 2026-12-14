@@ -9,6 +9,8 @@ export interface ImportedRecipe {
   memo?: string; // キャプションの「ポイント」など
   ingredients: Ingredient[];
   steps: string[];
+  /** 複数の画像から取り込んだ時、このレシピが載っている画像（0から） */
+  imageIndexes?: number[];
 }
 
 export interface ImportResult {
