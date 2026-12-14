@@ -123,6 +123,10 @@ export function ImportPage() {
       const b = await fetchRemoteImage(result.imageUrl);
       if (b) imgs.unshift(b);
     }
+    // スクショから複数のレシピを読んだ時は、それぞれのレシピが載っている画像だけを付ける
+    const perRecipe = result.recipes.length > 1 && !result.imageUrl && result.recipes.some((r) => r.imageIndexes?.length);
+    const imagesFor = (r: ImportResult["recipes"][number]) =>
+      perRecipe ? (r.imageIndexes ?? []).map((i) => sourceImages[i]).filter(Boolean) : imgs;
     const sel = getSelectedCategory();
     const categoryIds = sel && (await listCategories()).some((c) => c.id === sel) ? [sel] : [];
     const drafts: RecipeDraft[] = result.recipes.map((r) => ({
@@ -134,7 +138,7 @@ export function ImportPage() {
       ingredients: (r.ingredients ?? []).map((i) => (i.mark ? i : { name: i.name, amount: i.amount })),
       steps: r.steps ?? [],
       sourceUrl,
-      sourceImages: imgs,
+      sourceImages: imagesFor(r),
     }));
     if (drafts.length === 0) throw new Error("レシピを読み取れませんでした。「材料」「作り方」の見出しがあるか確認してください。");
     if (drafts.length === 1 || req) {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { HeartButton } from "../components/HeartButton";
-import { coverOf, deleteRecipe, getRecipe, listCategories, listRecipes, newId, onDataChange, putImage, saveRecipe, setSelectedCategory } from "../lib/db";
+import { coverOf, deleteImage, deleteRecipe, getRecipe, listCategories, listRecipes, newId, onDataChange, putImage, saveRecipe, setSelectedCategory } from "../lib/db";
 import type { Category, Recipe } from "../lib/types";
 import { IngredientsPanel } from "../components/IngredientsPanel";
 import { MarkBadge, markColor } from "../components/Mark";
@@ -75,6 +75,20 @@ export function RecipeDetail() {
     const ids = await Promise.all(blobs.map(putImage));
     await update({ photoIds: [...r!.photoIds, ...ids] });
   }
+
+  async function removeImage(kind: "photoIds" | "sourceImageIds", id: string) {
+    if (!confirm(kind === "photoIds" ? "この写真を削除しますか？" : "この参考画像を削除しますか？")) return;
+    await update({ [kind]: r![kind].filter((x) => x !== id), ...(r!.coverImageId === id ? { coverImageId: undefined } : {}) });
+    await deleteImage(id);
+  }
+  const thumbs = (kind: "photoIds" | "sourceImageIds") => (
+    <div className="thumbs">{r[kind].map((p) => (
+      <div key={p} className="thumb">
+        <StoredImage id={p} onClick={() => setView(p)} />
+        <button type="button" className="x" aria-label="削除" onClick={() => removeImage(kind, p)}>×</button>
+      </div>
+    ))}</div>
+  );
 
   async function addComment() {
     if (!comment.trim()) return;
@@ -183,7 +197,7 @@ export function RecipeDetail() {
 
       <section className="panel">
         <h2>作った料理の写真</h2>
-        <div className="thumbs">{r.photoIds.map((p) => <div key={p} className="thumb"><StoredImage id={p} onClick={() => setView(p)} /></div>)}</div>
+        {thumbs("photoIds")}
         <ImagePicker label="📷 写真を追加" onPick={addPhotos} />
       </section>
 
@@ -211,7 +225,7 @@ export function RecipeDetail() {
         <section className="panel">
           <h2>参考にしたもの</h2>
           {r.sourceUrl && <a href={r.sourceUrl} target="_blank" rel="noreferrer" className="source-link">{r.sourceUrl}</a>}
-          <div className="thumbs">{r.sourceImageIds.map((p) => <div key={p} className="thumb"><StoredImage id={p} onClick={() => setView(p)} /></div>)}</div>
+          {thumbs("sourceImageIds")}
         </section>
       )}
 
