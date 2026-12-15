@@ -1,10 +1,10 @@
 #!/bin/bash
-# 019 音：voice.mp3 ＋ bgm.mp3（0.45・声で下げる）＋テロップが変わるたびのポン → final.mp4
+# 020 音：voice.mp3 ＋ bgm.mp3（0.45・声で下げる）＋テロップが変わるたびのポン → final.mp4
 # 使い方: mix.sh <silent.mp4> <効果音フォルダ(pop.wav)> <出力>
 set -e
 V=$1; H=$2; O=$3; J=$(cd "$(dirname "$0")/.." && pwd)
 L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
-pops="3860 8580 10960 14730 21250 25210 29540 31590 33240 37520 38890"   # テロップが変わる時刻（03-voice-timing.md の各行の開始）
+pops="3950 6790 12700 17030 20560 21890 27040 29450 31510 32580 38750 43320 45080 46830"   # テロップが変わる時刻（03-voice-timing.md の各行の開始の少し前）
 taps=""
 ins=""; fl=""; k=3
 for d in $pops; do ins="$ins -i $H/pop.wav"; fl="$fl[$k]adelay=$d,volume=0.35[s$k];"; k=$((k+1)); done
