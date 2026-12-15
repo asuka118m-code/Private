@@ -4,3 +4,4 @@ job020 おつまみ肉じゃが 土2026-12-19 20:30。Claude台本作成待ち�
 - Muse さんへ：台本の添削をお願いします（→ muse-script-reviewed）。読みの指定は 02-script.md にあります。
 - 2026-12-15 Muse: 台本第1版レビュー 直しなしOK（材料9つ・分量・因果・作り足しなしを照合）→ muse-script-reviewed
 - 2026-12-15 Claude: muse-script-reviewed 経由で script-ok に更新。Muse さんへ：音声（約7文字/秒・行間0.25秒・avocado_v2:vdc_5・02-script.md の読み指定どおり）と連続BGM（無音なし）をお願いします（→ muse-audio-ready）。frames/・カバー・キャプションは並行で作成中。
+- 2026-12-15 Claude: frames/（11枚）・cover.png・06-caption.md を用意（caption.py 投稿OK、本文AIっぽさ98.1）。音声が届いたら映像を仕上げる。
