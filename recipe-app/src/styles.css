@@ -1,6 +1,6 @@
 :root {
-  --accent: #e2683a; --accent-ink: #b24a1e; --accent-weak: #fcece3; --bg: #f8f6f3; --card: #fff;
-  --text: #1f1b18; --muted: #8c847d; --line: #ebe6e0; --fill: #efebe6; --danger: #c8412b;
+  --accent: #e2683a; --accent-ink: #b24a1e; --accent-weak: #fcece3; --bg: #fcf8f4; --card: #fff;
+  --text: #1f1b18; --muted: #8c847d; --line: #efe5dc; --fill: #f5ede6; --danger: #c8412b;
   --shadow: 0 1px 2px rgba(31,27,24,.04), 0 4px 14px rgba(31,27,24,.05);
   --r: 14px;
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
@@ -422,24 +422,24 @@ input[type=checkbox]:checked { animation: pop .35s cubic-bezier(.34, 1.56, .64, 
 .panel h2 { border-left: 0; padding-left: 0; font-size: 17px; font-weight: 700; letter-spacing: .03em; }
 /* チップ・切り替え：選択中は濃い色、普段は控えめに */
 .chip { border: 0; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; font-size: 13.5px; padding: 7px 14px; }
-.chip.on { background: var(--text); color: #fff; box-shadow: none; }
-.chip.on span { color: rgba(255,255,255,.6); }
-.cat-edit { border: 0; background: none; font-weight: 600; padding: 6px 4px; }
+.chip.on { background: var(--accent); color: #fff; box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 30%, transparent); }
+.chip.on span { color: rgba(255,255,255,.75); }
+.cat-edit { border: 0; background: none; font-weight: 600; padding: 6px 4px; color: var(--accent); }
 .seg { background: var(--fill); border: 0; border-radius: 11px; padding: 3px; }
 .seg button { font-weight: 600; font-size: 13.5px; padding: 6px 11px; display: inline-flex; align-items: center; gap: 3px; }
-.seg button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(31,27,24,.12); }
+.seg button.on { background: var(--card); color: var(--accent-ink); box-shadow: 0 1px 3px rgba(120,60,20,.14); }
 .seg button.on span { color: var(--muted); }
 .seg button.fav-tab.on { background: var(--card); color: #ff4d6d; }
 .cook-bar .sort { background: var(--fill); box-shadow: none; font-weight: 600; font-size: 13.5px; }
 .view-tabs { background: var(--fill); }
 .view-tabs > * { font-weight: 600; gap: 4px; }
 .view-tabs .lucide { width: 16px; height: 16px; }
-.view-tabs > .on { box-shadow: 0 1px 3px rgba(31,27,24,.12); }
+.view-tabs > .on { color: var(--accent-ink); box-shadow: 0 1px 3px rgba(120,60,20,.14); }
 /* 一覧のカード：写真を主役に */
 .recipe-grid { gap: 18px 12px; }
 .card { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
 .card-img { border-radius: 16px; aspect-ratio: 1; box-shadow: var(--shadow); }
-.card-img.noimg { background: var(--fill); color: #c4bbb3; }
+.card-img.noimg { background: var(--accent-weak); color: #e8a98a; }
 .card-img.noimg .lucide { width: 40px; height: 40px; stroke-width: 1.5; }
 .card-body { padding: 8px 2px 0; }
 .card-title { font-size: 14.5px; font-weight: 700; letter-spacing: .02em; }
@@ -450,11 +450,11 @@ input[type=checkbox]:checked { animation: pop .35s cubic-bezier(.34, 1.56, .64, 
 .stars { display: inline-flex; gap: 0; letter-spacing: 0; }
 .cook-badge { top: 8px; left: 8px; font-size: 11px; padding: 4px 8px; gap: 3px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .cook-badge .lucide { width: 12px; height: 12px; stroke-width: 3; }
-.cook-badge.done { background: rgba(28,24,21,.55); color: #fff; }
-.cook-badge.want { background: rgba(255,255,255,.82); color: var(--text); border: 0; }
+.cook-badge.done { background: rgba(47,158,91,.88); color: #fff; }
+.cook-badge.want { background: rgba(255,255,255,.88); color: var(--accent-ink); border: 0; }
 .heart.on-card { top: 2px; right: 2px; }
 /* 追加ボタン */
-.fab { width: 58px; height: 58px; background: var(--text); box-shadow: 0 8px 24px rgba(31,27,24,.28); }
+.fab { width: 58px; height: 58px; background: var(--accent); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 45%, transparent); }
 .fab .lucide { width: 26px; height: 26px; stroke-width: 2.5; }
 /* レシピ画面 */
 .hero { border-radius: 0 0 22px 22px; max-height: 360px; aspect-ratio: 4/3; }
@@ -475,5 +475,5 @@ input[type=checkbox]:checked { animation: pop .35s cubic-bezier(.34, 1.56, .64, 
 .tabs { background: var(--fill); border-radius: 14px; padding: 4px; gap: 4px; }
 .tabs button, .tabs button:has(.lucide) { border: 0; background: none; border-radius: 11px; flex-direction: column; gap: 3px; padding: 8px 2px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
 .tabs button .lucide { width: 20px; height: 20px; }
-.tabs button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(31,27,24,.12); }
+.tabs button.on { background: var(--card); color: var(--accent-ink); box-shadow: 0 1px 3px rgba(120,60,20,.14); }
 .thumb img, .thumb .img-placeholder { border-radius: 12px; }
