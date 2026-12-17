@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Copy } from "lucide-react";
 import { recipeToText } from "../../shared/recipeText.mjs";
 import type { Recipe } from "../lib/types";
 
@@ -17,5 +18,5 @@ export function CopyTextButton({ recipe, url, className = "btn small" }: { recip
     }
     setTimeout(() => setDone(""), 2500);
   }
-  return <button type="button" className={className} onClick={copy}>{done || "📋 テキストでコピー"}</button>;
+  return <button type="button" className={className} onClick={copy}>{done || <><Copy />テキストでコピー</>}</button>;
 }

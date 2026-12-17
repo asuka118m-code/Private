@@ -1,3 +1,4 @@
+import { ChevronLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { acceptFriend, friendInviteUrl, getFriendCodeOwner, getFriendRecipes, getOrCreateFriendCode, listFriends, removeFriend, resetFriendCode, type Friend } from "../lib/friends";
@@ -33,7 +34,7 @@ function AccountInviteSection() {
 
   return (
     <section className="panel">
-      <h2>✉️ あじめもに招待</h2>
+      <h2>あじめもに招待</h2>
       <p className="hint small">まだアカウントがない人に送るリンクです。開いて名前・メール・パスワードを入れるだけでアカウントができ、あなたと自動で友だちになります。1つのリンクで1人まで・7日間有効です。</p>
       <button className="btn primary" disabled={busy} onClick={() => send()}>招待リンクを作って送る</button>
       {msg && <p className="hint small">{msg}</p>}
@@ -72,7 +73,7 @@ export function FriendsPage() {
   }, [sync.session]);
 
   if (!sync.session) {
-    return <div className="page"><header className="topbar"><Link to="/" className="back">‹ 一覧</Link><h1>👥 友だち</h1></header>
+    return <div className="page"><header className="topbar"><Link to="/" className="back"><ChevronLeft />一覧</Link><h1>友だち</h1></header>
       <p className="hint">友だち機能を使うにはログインしてください。<Link to="/settings" className="link">ログインへ</Link></p></div>;
   }
 
@@ -92,8 +93,8 @@ export function FriendsPage() {
   return (
     <div className="page">
       <header className="topbar">
-        <Link to="/" className="back">‹ 一覧</Link>
-        <h1>👥 友だち</h1>
+        <Link to="/" className="back"><ChevronLeft />一覧</Link>
+        <h1>友だち</h1>
       </header>
       {myName === "" && <Link to="/settings" className="notice">👤 先に名前を登録してください（友だちに表示されます） ›</Link>}
       <AccountInviteSection />
@@ -146,7 +147,7 @@ export function FriendAcceptPage() {
 
   return (
     <div className="page">
-      <header className="topbar"><Link to="/" className="back">‹ あじめも</Link><h1>友だち招待</h1></header>
+      <header className="topbar"><Link to="/" className="back"><ChevronLeft />あじめも</Link><h1>友だち招待</h1></header>
       <section className="panel">
         {!sync.session ? (
           <>
@@ -182,6 +183,6 @@ export function FriendRecipesRoute() {
   const [err, setErr] = useState("");
   useEffect(() => { getFriendRecipes(friendId).then(setList).catch((e) => { setErr(e.message); setList(null); }); }, [friendId]);
   if (list === undefined) return <div className="page"><p className="empty">読み込み中…</p></div>;
-  if (!list) return <div className="page"><header className="topbar"><Link to="/friends" className="back">‹ 友だち</Link></header><div className="empty">見られません（友だちが解除された可能性があります）。{err && <><br /><small>{err}</small></>}</div></div>;
+  if (!list) return <div className="page"><header className="topbar"><Link to="/friends" className="back"><ChevronLeft />友だち</Link></header><div className="empty">見られません（友だちが解除された可能性があります）。{err && <><br /><small>{err}</small></>}</div></div>;
   return <SharedListPage token="" list={list} friendId={friendId} />;
 }

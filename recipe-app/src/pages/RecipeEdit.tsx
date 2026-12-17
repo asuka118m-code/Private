@@ -1,3 +1,4 @@
+import { ChevronLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { deleteImage, getRecipe, getSelectedCategory, listCategories, listRecipes, newId, putImage, saveRecipe } from "../lib/db";
@@ -146,14 +147,14 @@ export function RecipeEdit() {
   return (
     <div className="page">
       <header className="topbar">
-        <Link to={base ? `/recipe/${base.id}` : "/"} className="back">‹ キャンセル</Link>
+        <Link to={base ? `/recipe/${base.id}` : "/"} className="back"><ChevronLeft />キャンセル</Link>
         <h1>{base ? "レシピを編集" : "新しいレシピ"}</h1>
         <button className="btn primary small" disabled={saving} onClick={save}>保存</button>
       </header>
 
       {base && base.comments.length > 0 && (
         <section className="panel feedback">
-          <h2>💡 これまでの感想（改善のヒント）</h2>
+          <h2>これまでの感想（改善のヒント）</h2>
           <ul>{base.comments.slice(0, 5).map((c) => <li key={c.id}>{c.rating ? "★".repeat(c.rating) + " " : ""}{c.text}</li>)}</ul>
         </section>
       )}

@@ -157,7 +157,7 @@ export function ShoppingBoard({ api }: { api: ShopApi }) {
 
       {api.owner && share !== undefined && (
         <section className="panel shop-share">
-          <h2>👨‍👩‍👧 家族と共有</h2>
+          <h2>家族と共有</h2>
           <p className="hint small">リンクを送ると、家族もログインなしでこのリストを見て、チェックや「買うもの」の追加ができます。</p>
           {share ? (
             <>

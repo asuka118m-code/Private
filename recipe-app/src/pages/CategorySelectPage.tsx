@@ -1,3 +1,4 @@
+import { ChevronLeft } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { coverOf, listCategories, listRecipes, saveRecipe, setSelectedCategory } from "../lib/db";
@@ -58,7 +59,7 @@ export function CategorySelectPage() {
   return (
     <div className="page select-page">
       <header className="topbar">
-        <button className="link back" onClick={() => nav(-1)}>‹ キャンセル</button>
+        <button className="link back" onClick={() => nav(-1)}><ChevronLeft />キャンセル</button>
         <h1 className="ellipsis">「{cat.name}」に入れるレシピ</h1>
       </header>
       <p className="hint">入れたいレシピをタップして選び、下の「OK」を押してください。チェックを外すとこのカテゴリから外れます（レシピは消えません）。</p>

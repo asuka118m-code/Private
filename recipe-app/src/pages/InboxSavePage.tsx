@@ -106,14 +106,14 @@ export function InboxSavePage() {
         )}
         {state === "sent" && (
           <>
-            <h2>🙋 {sentTo}さんにリクエストしました</h2>
+            <h2>{sentTo}さんにリクエストしました</h2>
             <p className="share-url">{saved || incoming}</p>
             <p className="hint">このページは閉じて大丈夫です。</p>
           </>
         )}
         {state === "saved" && (
           <>
-            <h2>🔖 保存しました</h2>
+            <h2>保存しました</h2>
             <p className="share-url">{saved}</p>
             <p className="hint">あじめもを開くと「🔖 あとで登録」に入っています。このページは閉じて大丈夫です。</p>
             <Link className="btn wide" to={`/import?auto=1&url=${encodeURIComponent(saved)}`}>今すぐ登録する（ログイン中の場合）</Link>

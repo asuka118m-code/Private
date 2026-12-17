@@ -1,3 +1,4 @@
+import { Clapperboard, ClipboardPaste, FileText, Image as ImageIcon, Link2, ChevronLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { aiStatus, fetchRemoteImage, findUrl, importFromImages, importFromText, importFromUrl, importFromVideoFrames, type ImportResult } from "../lib/api";
@@ -210,7 +211,7 @@ export function ImportPage() {
     return (
       <div className="page">
         <header className="topbar">
-          <button className="link back" onClick={() => setPreview(null)}>‹ 戻る</button>
+          <button className="link back" onClick={() => setPreview(null)}><ChevronLeft />戻る</button>
           <h1>{preview.length}件のレシピが見つかりました</h1>
         </header>
         <p className="hint">登録するレシピを選んでください。登録後も個別に編集できます。</p>
@@ -238,7 +239,7 @@ export function ImportPage() {
   return (
     <div className="page">
       <header className="topbar">
-        <Link to="/" className="back">‹ 戻る</Link>
+        <Link to="/" className="back"><ChevronLeft />戻る</Link>
         <h1>レシピを追加</h1>
       </header>
       {req && (
@@ -249,10 +250,10 @@ export function ImportPage() {
       )}
 
       <div className="tabs">
-        <button className={tab === "url" ? "on" : ""} onClick={() => setTab("url")}><span className="ti">🔗</span>URL</button>
-        <button className={tab === "image" ? "on" : ""} onClick={() => setTab("image")}><span className="ti">🖼</span>スクショ</button>
-        <button className={tab === "video" ? "on" : ""} onClick={() => setTab("video")}><span className="ti">🎬</span>動画</button>
-        <button className={tab === "text" ? "on" : ""} onClick={() => setTab("text")}><span className="ti">📝</span>テキスト</button>
+        <button className={tab === "url" ? "on" : ""} onClick={() => setTab("url")}><Link2 />URL</button>
+        <button className={tab === "image" ? "on" : ""} onClick={() => setTab("image")}><ImageIcon />スクショ</button>
+        <button className={tab === "video" ? "on" : ""} onClick={() => setTab("video")}><Clapperboard />動画</button>
+        <button className={tab === "text" ? "on" : ""} onClick={() => setTab("text")}><FileText />テキスト</button>
       </div>
 
       <section className="panel">
@@ -260,10 +261,10 @@ export function ImportPage() {
           <>
             <p className="hint">レシピサイトやSNS投稿のURLを貼り付けてください。</p>
             {emptyShare && !url && (
-              <div className="notice">共有からURLを受け取れませんでした。Instagramなどで「リンクをコピー」してから、下の「📋」ボタンを押してください。</div>
+              <div className="notice">共有からURLを受け取れませんでした。Instagramなどで「リンクをコピー」してから、下の「貼り付けて読み取る」ボタンを押してください。</div>
             )}
             {canPaste && (
-              <button className="btn primary wide paste-btn" disabled={busy} onClick={pasteAndRead}>📋 コピーしたリンクを貼り付けて読み取る</button>
+              <button className="btn primary wide paste-btn" disabled={busy} onClick={pasteAndRead}><ClipboardPaste />リンクを貼り付けて読み取る</button>
             )}
             <input className="input" type="url" inputMode="url" placeholder="https://..." value={url} onChange={(e) => setUrl(e.target.value)} />
           </>

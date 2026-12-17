@@ -1,3 +1,4 @@
+import { ChevronLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { addSharedComment, getGuestName, getSharedRecipe, type SharedRecipe } from "../lib/share";
@@ -65,9 +66,9 @@ export function SharedRecipePage() {
     <div className="page detail shared-page">
       <header className="shared-head">
         {friendId ? (
-          <Link to={`/friends/${friendId}`} className="back">‹ {data.ownerName ? `${data.ownerName}さんのレシピ` : "レシピ一覧"}</Link>
+          <Link to={`/friends/${friendId}`} className="back"><ChevronLeft />{data.ownerName ? `${data.ownerName}さんのレシピ` : "レシピ一覧"}</Link>
         ) : recipeId ? (
-          <Link to={`/s/${token}`} className="back">‹ レシピ一覧</Link>
+          <Link to={`/s/${token}`} className="back"><ChevronLeft />レシピ一覧</Link>
         ) : (
           <><img src="/icons-v2/icon-192.png" alt="" /><span>{data.ownerName ? `${data.ownerName}さんから届いたレシピ` : "共有されたレシピ"}</span></>
         )}

@@ -1,8 +1,8 @@
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { shrinkImage } from "../lib/image";
 
 export function ImagePicker({ label, onPick, multiple = true, capture }: {
-  label: string; onPick: (blobs: Blob[]) => void; multiple?: boolean; capture?: boolean;
+  label: ReactNode; onPick: (blobs: Blob[]) => void; multiple?: boolean; capture?: boolean;
 }) {
   const ref = useRef<HTMLInputElement>(null);
   return (

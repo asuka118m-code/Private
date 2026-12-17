@@ -1,3 +1,4 @@
+import { ChevronLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { addCategory, deleteCategory, listCategories, listRecipes, onDataChange, saveCategory } from "../lib/db";
@@ -51,7 +52,7 @@ export function CategoriesPage() {
   return (
     <div className="page">
       <header className="topbar">
-        <Link to="/" className="back">‹ 一覧</Link>
+        <Link to="/" className="back"><ChevronLeft />一覧</Link>
         <h1>カテゴリ</h1>
       </header>
       <section className="panel">

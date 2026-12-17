@@ -1,3 +1,4 @@
+import { Check, CookingPot } from "lucide-react";
 import { useState } from "react";
 import type { Recipe } from "../lib/types";
 import { addCooked, cookedCount, cookedDates, cookedToday, dateStr, fmtDay, removeCooked, todayStr } from "../lib/cooked";
@@ -14,9 +15,9 @@ export function CookedPanel({ recipe, onChange }: { recipe: Recipe; onChange: (r
     <div className={`cooked ${dates.length ? "has" : ""}`}>
       <div className="cooked-main">
         {today ? (
-          <span className="cooked-today">✓ 今日作りました</span>
+          <span className="cooked-today"><Check /> 今日作りました</span>
         ) : (
-          <button className="btn primary cook-btn" onClick={async () => { await onChange(addCooked(recipe)); setJustNow(true); }}>🍳 今日作った！</button>
+          <button className="btn primary cook-btn" onClick={async () => { await onChange(addCooked(recipe)); setJustNow(true); }}><CookingPot />今日作った！</button>
         )}
         <span className="cooked-info">
           {dates.length ? <>作った <b>{cookedCount(recipe)}回</b>・最後 {fmtDay(dates[0])}</> : "まだ作っていません（作ってみたい）"}
