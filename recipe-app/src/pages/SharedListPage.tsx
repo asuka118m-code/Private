@@ -1,3 +1,4 @@
+import { ChevronLeft } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { SharedList } from "../lib/share";
@@ -42,7 +43,7 @@ export function SharedListPage({ token, list, friendId }: { token: string; list:
   return (
     <div className="page shared-page">
       <header className="shared-head">
-        {friendId ? <Link to="/friends" className="back">‹ 友だち</Link> : <img src="/icons-v2/icon-192.png" alt="" />}
+        {friendId ? <Link to="/friends" className="back"><ChevronLeft />友だち</Link> : <img src="/icons-v2/icon-192.png" alt="" />}
         <span>{data.ownerName ? `${data.ownerName}さんのレシピ` : "あじめも"}</span>
       </header>
       <p className="hint">レシピを開いて、食べた感想や★を送れます。食べたいものがあればリクエストしてね。</p>
@@ -55,7 +56,7 @@ export function SharedListPage({ token, list, friendId }: { token: string; list:
       {targetMsg && <p className="hint small">{targetMsg}</p>}
 
       <section className="panel requests-panel">
-        <h2>🙋 食べたいリクエスト</h2>
+        <h2>食べたいリクエスト</h2>
         {data.requests.length > 0 ? (
           <ul className="request-list">
             {data.requests.map((r) => (

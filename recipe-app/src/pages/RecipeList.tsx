@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { BookOpen, Bookmark, Camera, Check, ChefHat, HandHeart, Heart, MessageCircle, Pencil, Plus, Search, Settings, Share2, ShoppingCart, Users } from "lucide-react";
 import { coverOf, getSelectedCategory, listCategories, listRecipes, onDataChange, saveRecipe, setSelectedCategory } from "../lib/db";
 import { useSyncState } from "../lib/useSync";
 import type { Category, Recipe } from "../lib/types";
@@ -83,38 +84,43 @@ export function RecipeList() {
   return (
     <div className="page">
       <header className="topbar">
-        <h1>あじめも</h1>
-        {sync.session && <button className="btn small" onClick={() => setSharing(true)}>みんなに見せる</button>}
-        <Link to="/settings" className="btn small">
-          {!sync.enabled ? "設定" : !sync.session ? "ログイン" : sync.status === "syncing" ? "同期中…" : sync.status === "error" ? "⚠ 同期エラー" : "☁ 同期済み"}
-        </Link>
+        <h1 className="brand">あじめも</h1>
+        {sync.session && <button className="icon-btn" onClick={() => setSharing(true)} aria-label="みんなに見せる"><Share2 /></button>}
+        {sync.enabled && !sync.session ? (
+          <Link to="/settings" className="btn small">ログイン</Link>
+        ) : (
+          <Link to="/settings" className="icon-btn" aria-label={sync.status === "error" ? "設定（同期エラー）" : "設定"}>
+            <Settings />
+            {sync.session && <i className="sync-dot" data-status={sync.status} />}
+          </Link>
+        )}
       </header>
       {params.get("joined") === "1" && sync.session && (
-        <Link to="/friends" className="notice">🎉 ようこそ！アカウントができました。「＋」からレシピを追加できます。友だちのレシピは「👥 友だち」から ›</Link>
+        <Link to="/friends" className="notice">ようこそ！アカウントができました。「＋」からレシピを追加できます。友だちのレシピは「友だち」から ›</Link>
       )}
       {sync.enabled && !sync.session && (
         <Link to="/settings" className="notice">ログインすると、iPhone・iPadなど複数の端末でレシピが同期されます ›</Link>
       )}
       {sync.session && myName === "" && (
-        <Link to="/settings" className="notice">👤 名前を登録してください（コメントやリクエストを送る時に表示されます） ›</Link>
+        <Link to="/settings" className="notice">名前を登録してください（コメントやリクエストを送る時に表示されます） ›</Link>
       )}
       {openInbox > 0 && !view && (
-        <button className="notice inbox-notice" onClick={() => setView("inbox")}>🔖 あとで登録が{openInbox}件あります ›</button>
+        <button className="notice inbox-notice" onClick={() => setView("inbox")}><Bookmark /> あとで登録が{openInbox}件あります ›</button>
       )}
       {openRequests > 0 && !showRequests && (
-        <button className="notice request-notice" onClick={() => setShowRequests(true)}>🙋 食べたいリクエストが{openRequests}件届いています ›</button>
+        <button className="notice request-notice" onClick={() => setShowRequests(true)}><HandHeart /> 食べたいリクエストが{openRequests}件届いています ›</button>
       )}
       {sync.session && (
         <nav className="view-tabs" aria-label="表示の切り替え">
-          <button className={!view ? "on" : ""} onClick={() => setView(null)}>📖 レシピ</button>
-          <button className={showShop ? "on" : ""} onClick={() => setView("shop")}>🛒 買い物</button>
+          <button className={!view ? "on" : ""} onClick={() => setView(null)}><BookOpen />レシピ</button>
+          <button className={showShop ? "on" : ""} onClick={() => setView("shop")}><ShoppingCart />買い物</button>
           <button className={showRequests ? "on" : ""} onClick={() => setView("requests")}>
-            🙋 リクエスト{openRequests > 0 && <span className="tab-count">{openRequests}</span>}
+            <HandHeart />リクエスト{openRequests > 0 && <span className="tab-count">{openRequests}</span>}
           </button>
           <button className={showInbox ? "on" : ""} onClick={() => setView("inbox")}>
-            🔖 あとで{openInbox > 0 && <span className="tab-count inbox">{openInbox}</span>}
+            <Bookmark />あとで{openInbox > 0 && <span className="tab-count inbox">{openInbox}</span>}
           </button>
-          <Link to="/friends">👥 友だち</Link>
+          <Link to="/friends"><Users />友だち</Link>
         </nav>
       )}
       {showShop ? (
@@ -124,7 +130,7 @@ export function RecipeList() {
       ) : showInbox ? (
         <InboxBoard items={inbox} recipes={recipes ?? []} onChange={setInbox} />
       ) : (<>
-      <input className="search" placeholder="料理名・材料で検索" value={q} onChange={(e) => setQ(e.target.value)} />
+      <label className="search-box"><Search /><input className="search" type="search" placeholder="料理名・材料で検索" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       <div className="cat-row">
         <nav className="cat-bar" aria-label="カテゴリ">
           <button className={`chip ${current === "" ? "on" : ""}`} onClick={() => select("")}>すべて <span>{recipes?.length ?? 0}</span></button>
@@ -134,7 +140,7 @@ export function RecipeList() {
             </button>
           ))}
         </nav>
-        <Link to="/categories" className="cat-edit">{categories.length ? "✎ 編集" : "＋ 作る"}</Link>
+        <Link to="/categories" className="cat-edit">{categories.length ? <><Pencil />編集</> : <><Plus />作る</>}</Link>
       </div>
       {current && (
         <Link to={`/categories/${current}/select`} className="btn wide add-to-cat">＋ レシピを選んで「{categories.find((c) => c.id === current)?.name}」に追加</Link>
@@ -142,9 +148,9 @@ export function RecipeList() {
       <div className="cook-bar">
         <div className="seg" role="tablist">
           <button className={cook === "all" ? "on" : ""} onClick={() => chooseCook("all")}>すべて</button>
-          <button className={cook === "cooked" ? "on" : ""} onClick={() => chooseCook("cooked")}>✓ 作った <span>{cookedN}</span></button>
+          <button className={cook === "cooked" ? "on" : ""} onClick={() => chooseCook("cooked")}><Check />作った <span>{cookedN}</span></button>
           <button className={cook === "notyet" ? "on" : ""} onClick={() => chooseCook("notyet")}>まだ <span>{inCat.length - cookedN}</span></button>
-          <button className={`fav-tab ${cook === "fav" ? "on" : ""}`} onClick={() => chooseCook("fav")} aria-label="お気に入り">♥ <span>{inCat.filter((r) => r.favorite).length}</span></button>
+          <button className={`fav-tab ${cook === "fav" ? "on" : ""}`} onClick={() => chooseCook("fav")} aria-label="お気に入り"><Heart /> <span>{inCat.filter((r) => r.favorite).length}</span></button>
         </div>
         <select className="input sort" value={sort} onChange={(e) => chooseSort(e.target.value as SortKey)} aria-label="並べ方">
           <option value="updated">新しく登録・更新した順</option>
@@ -155,8 +161,8 @@ export function RecipeList() {
       {shown && shown.length === 0 && (
         <div className="empty">
           {q.trim() ? "見つかりませんでした" :
-            cook === "cooked" && inCat.length ? (<>まだ「作った」記録がありません。<br />作ったらレシピの画面で「🍳 今日作った！」を押してください。</>) :
-            cook === "notyet" && inCat.length ? (<>全部作りました！🎉</>) :
+            cook === "cooked" && inCat.length ? (<>まだ「作った」記録がありません。<br />作ったらレシピの画面で「今日作った！」を押してください。</>) :
+            cook === "notyet" && inCat.length ? (<>全部作りました！</>) :
             cook === "fav" && inCat.length ? (<>お気に入りはまだありません。<br />レシピの ♡ を押すと、ここに集まります。</>) :
             current ? (<>このカテゴリにはまだレシピがありません。<br />上の「＋ レシピを選んで追加」から入れられます。</>) :
             (<>まだレシピがありません。<br />右下の「＋」から追加しましょう。</>)}
@@ -169,9 +175,9 @@ export function RecipeList() {
           return (
             <li key={r.id}>
               <Link to={`/recipe/${r.id}`} className="card cook-card">
-                {cover ? <StoredImage id={cover} className="card-img" /> : <div className="card-img noimg">🍳</div>}
+                {cover ? <StoredImage id={cover} className="card-img" /> : <div className="card-img noimg"><ChefHat /></div>}
                 {isCooked(r) ? (
-                  <span className="cook-badge done">✓ 作った {cookedCount(r)}回</span>
+                  <span className="cook-badge done"><Check />{cookedCount(r)}回</span>
                 ) : (
                   <span className="cook-badge want">作ってみたい</span>
                 )}
@@ -180,9 +186,9 @@ export function RecipeList() {
                   <div className="card-title">{r.title || "（無題）"}</div>
                   <div className="card-meta">
                     {sort !== "updated" && isCooked(r) && <span>{daysSince(r) === 0 ? "今日" : `${daysSince(r)}日前`}</span>}
-                    {r.photoIds.length > 0 && <span>📷{r.photoIds.length}</span>}
-                    {r.comments.length > 0 && <span>💬{r.comments.length}</span>}
-                    {rating && <span className="stars">{"★".repeat(rating)}</span>}
+                    {rating && <span className="stars"><StarRow n={rating} /></span>}
+                    {r.photoIds.length > 0 && <span><Camera />{r.photoIds.length}</span>}
+                    {r.comments.length > 0 && <span><MessageCircle />{r.comments.length}</span>}
                   </div>
                 </div>
               </Link>
@@ -191,8 +197,13 @@ export function RecipeList() {
         })}
       </ul>
       </>)}
-      {!view && <Link to="/import" className="fab" aria-label="レシピを追加">＋</Link>}
+      {!view && <Link to="/import" className="fab" aria-label="レシピを追加"><Plus /></Link>}
       {sharing && <ShareDialog recipeId={null} title="レシピ一覧" onClose={() => setSharing(false)} />}
     </div>
   );
+}
+
+/** 評価の星（小さく、塗りつぶし） */
+function StarRow({ n }: { n: number }) {
+  return <>{Array.from({ length: 5 }, (_, i) => <svg key={i} viewBox="0 0 24 24" className={`star ${i < n ? "on" : ""}`} aria-hidden><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>)}</>;
 }

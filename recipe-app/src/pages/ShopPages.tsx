@@ -1,3 +1,4 @@
+import { ChevronLeft } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ShoppingBoard } from "../components/ShoppingBoard";
@@ -53,7 +54,7 @@ export function ShopSelectPage() {
   return (
     <div className="page select-page">
       <header className="topbar">
-        <Link to="/?view=shop" className="back">‹ 買い物リスト</Link>
+        <Link to="/?view=shop" className="back"><ChevronLeft />買い物リスト</Link>
         <h1>作る料理を選ぶ</h1>
       </header>
       <p className="hint">作る料理をタップして選び、「OK」を押してください。材料が買い物リストに入ります。</p>

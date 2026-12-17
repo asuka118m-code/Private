@@ -1,3 +1,4 @@
+import { ChevronLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { exportBackup, importBackup } from "../lib/backup";
@@ -119,7 +120,7 @@ export function SettingsPage() {
   return (
     <div className="page">
       <header className="topbar">
-        <Link to="/" className="back">‹ 戻る</Link>
+        <Link to="/" className="back"><ChevronLeft />戻る</Link>
         <h1>設定</h1>
       </header>
       <AccountSection />
@@ -180,7 +181,7 @@ function InboxSection() {
 
   return (
     <section className="panel">
-      <h2>🔖 あとで登録ボックス</h2>
+      <h2>あとで登録ボックス</h2>
       <p className="hint">ショートカットの送り先をこのボックスにすると、<b>ログインしていなくても（プライベートブラウズでも）</b>URLを保存できます。保存したものは、一覧の「🔖 あとで登録」から登録できます。</p>
       {token === undefined ? <p className="hint">確認中…</p> : token ? (
         <>
@@ -263,7 +264,7 @@ function TargetsSection() {
   if (!sync.session || !targets) return null;
   return (
     <section className="panel">
-      <h2>🙋 リクエスト先</h2>
+      <h2>リクエスト先</h2>
       <p className="hint small">相手からもらった「一覧の共有リンク」を開いて「リクエスト先に登録」を押すと、ここに並びます。ショートカット（あとで登録ボックス）で送る時に「○○さんにリクエスト」を選べます。</p>
       {targets.length === 0 ? <p className="hint small">まだありません。</p> : (
         <ul className="target-list">

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { HeartButton } from "../components/HeartButton";
+import { BookOpen, ChevronLeft, ImagePlus, Pencil, Share, ShoppingCart } from "lucide-react";
 import { coverOf, deleteImage, deleteRecipe, getRecipe, listCategories, listRecipes, newId, onDataChange, putImage, saveRecipe, setSelectedCategory } from "../lib/db";
 import type { Category, Recipe } from "../lib/types";
 import { IngredientsPanel } from "../components/IngredientsPanel";
@@ -114,15 +115,15 @@ export function RecipeDetail() {
     <div className="page detail">
       <header className="topbar">
         {from?.fromShop ? (
-          <Link to="/?view=shop" className="back">‹ 買い物リスト</Link>
+          <Link to="/?view=shop" className="back"><ChevronLeft />買い物リスト</Link>
         ) : from?.fromId ? (
-          <button className="link back" onClick={() => nav(-1)}>‹ {from.fromTitle}</button>
+          <button className="link back" onClick={() => nav(-1)}><ChevronLeft />{from.fromTitle}</button>
         ) : (
-          <Link to="/" className="back">‹ 一覧</Link>
+          <Link to="/" className="back"><ChevronLeft />一覧</Link>
         )}
         <h1 className="ellipsis">{r.title}</h1>
-        <button className="btn small" onClick={() => setSharing(true)}>共有</button>
-        <Link to={`/recipe/${r.id}/edit`} className="btn small">編集</Link>
+        <button className="icon-btn" onClick={() => setSharing(true)} aria-label="共有"><Share /></button>
+        <Link to={`/recipe/${r.id}/edit`} className="icon-btn" aria-label="編集"><Pencil /></Link>
       </header>
 
       {cover && <StoredImage id={cover} className="hero" onClick={() => setView(cover)} />}
@@ -145,7 +146,7 @@ export function RecipeDetail() {
       <div className="detail-actions">
         {sync.session && shopEntry !== undefined && (shopEntry ? (
           <span className="shop-in">
-            <Link to="/?view=shop" className="btn small">🛒 リストに入っています</Link>
+            <Link to="/?view=shop" className="btn small"><ShoppingCart />リストに入っています</Link>
             <button className="link small" onClick={async () => { await ownShopApi.removeEntry!(shopEntry); setShopEntry(null); setShopMsg("外しました"); }}>外す</button>
           </span>
         ) : (
@@ -155,7 +156,7 @@ export function RecipeDetail() {
               setShopEntry((await shoppingRecipeIds()).get(r.id) ?? null);
               setShopMsg(factor !== 1 ? `今回の分量（×${Math.round(factor * 100) / 100}）で入れました` : "入れました");
             } catch (e) { setShopMsg((e as Error).message); }
-          }}>🛒 買い物リストに入れる</button>
+          }}><ShoppingCart />買い物リストに入れる</button>
         ))}
         <CopyTextButton recipe={r} />
       </div>
@@ -170,7 +171,7 @@ export function RecipeDetail() {
           renderName={(ing) => {
             const target = ing.recipeId && all.find((x) => x.id === ing.recipeId);
             return target ? (
-              <Link to={`/recipe/${target.id}`} state={{ fromId: r.id, fromTitle: r.title, factor }} className="recipe-link">📖 {ing.name} ›</Link>
+              <Link to={`/recipe/${target.id}`} state={{ fromId: r.id, fromTitle: r.title, factor }} className="recipe-link"><BookOpen />{ing.name} ›</Link>
             ) : ing.name;
           }} />
       </section>
@@ -198,7 +199,7 @@ export function RecipeDetail() {
       <section className="panel">
         <h2>作った料理の写真</h2>
         {thumbs("photoIds")}
-        <ImagePicker label="📷 写真を追加" onPick={addPhotos} />
+        <ImagePicker label={<><ImagePlus />写真を追加</>} onPick={addPhotos} />
       </section>
 
       <section className="panel">

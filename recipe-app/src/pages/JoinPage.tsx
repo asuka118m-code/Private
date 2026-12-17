@@ -1,3 +1,4 @@
+import { ChevronLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { getJoinInfo, joinWithInvite } from "../lib/invites";
@@ -26,7 +27,7 @@ export function JoinPage() {
 
   return (
     <div className="page">
-      <header className="topbar"><Link to="/" className="back">‹ あじめも</Link><h1>あじめもへの招待</h1></header>
+      <header className="topbar"><Link to="/" className="back"><ChevronLeft />あじめも</Link><h1>あじめもへの招待</h1></header>
       <section className="panel welcome">
         {info === undefined ? <p className="hint">確認中…</p> : !info ? (
           <>
