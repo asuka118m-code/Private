@@ -4,7 +4,7 @@
 set -e
 V=$1; H=$2; O=$3; J=$(cd "$(dirname "$0")/.." && pwd)
 L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
-pops="4170 8100 11370 14160 16550 17470 19940 21490 24360 26800 28670 30750 33480 35900 38520"   # テロップが変わる時刻＋カード
+pops="4170 8270 11370 14160 16970 17470 19940 21490 24360 26850 28670 31200 33480 36070 38520"   # テロップが変わる時刻＋カード
 taps=""
 ins=""; fl=""; k=3
 for d in $pops; do ins="$ins -i $H/pop.wav"; fl="$fl[$k]adelay=$d,volume=0.35[s$k];"; k=$((k+1)); done
